@@ -4314,6 +4314,8 @@ CREATE TABLE IF NOT EXISTS public.gz_store (
 );
 
 -- Aktifkan Row Level Security & Izinkan Akses Publik Portal
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT ALL ON TABLE public.gz_store TO anon, authenticated, service_role;
 ALTER TABLE public.gz_store ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "Public read gz_store" ON public.gz_store;
