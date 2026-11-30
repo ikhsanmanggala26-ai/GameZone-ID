@@ -118,6 +118,10 @@
                     <button type="button" id="sidebar-admin-btn" onclick="navigateTo('admin')" data-nav="admin" class="nav-item hidden w-full flex items-center gap-3.5 px-3 py-2.5 rounded-2xl text-sm font-bold text-rose-600 dark:text-rose-400 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 transition-all mt-2">
                         <i class="fa-solid fa-shield-halved w-5 text-center text-base shrink-0"></i>
                         <span class="sidebar-label">Panel Admin</span>
+                    </button>
+                </nav>
+            </div>
+
             <!-- Footer Sidebar: Mode Tema, Install App, Supabase Realtime & Versi Portal -->
             <div class="p-3.5 border-t border-slate-200/80 dark:border-slate-800 space-y-2">
                 <button type="button" id="sidebar-install-btn" onclick="handleInstallAppClick()" class="w-full flex items-center gap-3.5 px-3 py-2.5 rounded-2xl text-sm font-extrabold bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white shadow-md shadow-indigo-500/20 transition-all">
@@ -198,6 +202,152 @@
                                 </button>
                                 <button type="button" id="hero-install-btn" onclick="handleInstallAppClick()" class="px-5 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition-all shadow-lg">
                                     <i class="fa-solid fa-mobile-screen-button mr-1.5"></i>Install di HP / PC
+                                </button>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-gamepad absolute -right-6 -bottom-8 text-[180px] text-white/10 rotate-12 pointer-events-none"></i>
+                    </div>
+
+                    <!-- Bagian Lanjutkan Permainan (Cloud Save & Resume) -->
+                    <div id="continue-playing-section" class="hidden space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-base sm:text-lg font-extrabold flex items-center gap-2">
+                                <i class="fa-solid fa-clock-rotate-left text-indigo-500"></i> Lanjutkan Permainan (Cloud Save)
+                            </h2>
+                            <span class="text-xs text-slate-400">Progres tersimpan otomatis di akun Anda</span>
+                        </div>
+                        <div id="continue-playing-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                    </div>
+
+                    <!-- Filter Kategori & Preset -->
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div id="category-pills" class="flex items-center gap-2 overflow-x-auto pb-1">
+                            <button type="button" onclick="filterCategory('Semua')" data-cat="Semua" class="cat-pill px-4 py-2 rounded-2xl text-xs font-bold bg-indigo-600 text-white shadow-sm shrink-0">Semua Game</button>
+                            <button type="button" onclick="openCatalogPreset('popular')" data-cat="popular" class="cat-pill px-4 py-2 rounded-2xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-indigo-500 shrink-0">🔥 Populer</button>
+                            <button type="button" onclick="openCatalogPreset('new')" data-cat="new" class="cat-pill px-4 py-2 rounded-2xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-indigo-500 shrink-0">✨ Baru</button>
+                            <button type="button" onclick="filterCategory('Aksi')" data-cat="Aksi" class="cat-pill px-4 py-2 rounded-2xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-indigo-500 shrink-0">Aksi</button>
+                            <button type="button" onclick="filterCategory('Arcade')" data-cat="Arcade" class="cat-pill px-4 py-2 rounded-2xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-indigo-500 shrink-0">Arcade</button>
+                            <button type="button" onclick="filterCategory('Puzzle')" data-cat="Puzzle" class="cat-pill px-4 py-2 rounded-2xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-indigo-500 shrink-0">Puzzle</button>
+                            <button type="button" onclick="filterCategory('Strategi')" data-cat="Strategi" class="cat-pill px-4 py-2 rounded-2xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-indigo-500 shrink-0">Strategi</button>
+                        </div>
+                        <span id="catalog-count-label" class="text-xs font-semibold text-slate-400">Menampilkan semua game</span>
+                    </div>
+
+                    <!-- Grid Kartu Game -->
+                    <div id="games-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+                </section>
+
+                <!-- ==================== VIEW 2: PAPAN PERINGKAT ==================== -->
+                <section id="view-leaderboard" class="hidden space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h2 class="text-2xl font-black flex items-center gap-2.5">
+                                <i class="fa-solid fa-trophy text-amber-500"></i> Papan Peringkat & Statistik
+                            </h2>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">Pemain paling aktif dan game paling banyak dimainkan di GameZone ID.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 space-y-4 shadow-sm">
+                            <h3 class="font-extrabold text-base flex items-center gap-2">
+                                <i class="fa-solid fa-crown text-amber-500"></i> Top Pemain Paling Aktif
+                            </h3>
+                            <div id="leaderboard-players-list" class="space-y-3"></div>
+                        </div>
+
+                        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 space-y-4 shadow-sm">
+                            <h3 class="font-extrabold text-base flex items-center gap-2">
+                                <i class="fa-solid fa-fire text-orange-500"></i> Game Paling Banyak Dimainkan
+                            </h3>
+                            <div id="leaderboard-games-list" class="space-y-3"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== VIEW 3: DOMPET, PROFIL & PRESTASI ==================== -->
+                <section id="view-wallet" class="hidden space-y-6">
+                    <div id="wallet-guest-banner" class="hidden bg-amber-500/10 border border-amber-500/30 rounded-3xl p-6 text-center space-y-3">
+                        <i class="fa-solid fa-user-lock text-3xl text-amber-500"></i>
+                        <h3 class="text-lg font-extrabold">Anda Belum Masuk ke Akun</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">Silakan masuk atau daftar akun gratis untuk menggunakan Dompet Digital, menyimpan item permanen, dan mencatat prestasi bermain.</p>
+                        <button type="button" onclick="openAuthModal('login')" class="px-6 py-2.5 rounded-2xl bg-indigo-600 text-white font-bold text-sm hover:bg-indigo-500">Masuk / Daftar Sekarang</button>
+                    </div>
+
+                    <div id="wallet-user-content" class="space-y-6">
+                        <!-- Kartu Saldo & Profil -->
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                            <div class="lg:col-span-2 rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-purple-950 text-white p-6 sm:p-8 border border-indigo-500/30 shadow-xl flex flex-col justify-between gap-6">
+                                <div class="flex items-start justify-between gap-4">
+                                    <div class="flex items-center gap-4 min-w-0">
+                                        <div id="wallet-profile-avatar" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-indigo-600 border-2 border-white/20 flex items-center justify-center text-xl font-black uppercase overflow-hidden shrink-0 shadow-lg">
+                                            P
+                                        </div>
+                                        <div class="min-w-0">
+                                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-300">Saldo Dompet GameZone ID</span>
+                                            <div id="wallet-main-balance" class="text-2xl sm:text-4xl font-black mt-0.5 truncate">Rp 0</div>
+                                            <p id="wallet-user-info" class="text-xs text-slate-300 mt-1 truncate">Pemain: -</p>
+                                            <div id="wallet-profile-badges" class="flex flex-wrap gap-1.5 mt-2"></div>
+                                        </div>
+                                    </div>
+                                    <button type="button" onclick="openEditProfileModal()" class="px-4 py-2 rounded-2xl bg-white/10 hover:bg-white/20 text-xs font-bold border border-white/15 transition-all shrink-0">
+                                        <i class="fa-solid fa-user-pen mr-1.5"></i>Edit Profil & Foto
+                                    </button>
+                                </div>
+
+                                <!-- Pilihan Nominal Top Up Cepat -->
+                                <div class="space-y-3">
+                                    <div class="text-xs font-bold text-indigo-200">Top Up Saldo Instan (QRIS Bank / ShopeePay / DANA):</div>
+                                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                                        <button type="button" onclick="openTopupCheckout(10000)" class="py-2.5 px-3 rounded-2xl bg-white/10 hover:bg-indigo-600 border border-white/15 font-extrabold text-xs transition-all">+ Rp 10.000</button>
+                                        <button type="button" onclick="openTopupCheckout(25000)" class="py-2.5 px-3 rounded-2xl bg-white/10 hover:bg-indigo-600 border border-white/15 font-extrabold text-xs transition-all">+ Rp 25.000</button>
+                                        <button type="button" onclick="openTopupCheckout(50000)" class="py-2.5 px-3 rounded-2xl bg-white/10 hover:bg-indigo-600 border border-white/15 font-extrabold text-xs transition-all">+ Rp 50.000</button>
+                                        <button type="button" onclick="openTopupCheckout(100000)" class="py-2.5 px-3 rounded-2xl bg-white/10 hover:bg-indigo-600 border border-white/15 font-extrabold text-xs transition-all">+ Rp 100.000</button>
+                                    </div>
+                                </div>
+
+                                <!-- Kotak Redeem Kupon Saldo Gratis Langsung -->
+                                <div class="pt-3 border-t border-white/15 space-y-2.5">
+                                    <div class="flex items-center justify-between text-xs">
+                                        <span class="font-extrabold text-amber-300"><i class="fa-solid fa-ticket mr-1.5"></i>Redeem Kode Kupon (1x Klaim per Kode Kupon)</span>
+                                        <span id="wallet-claimed-coupon-badge" class="hidden text-[11px] font-bold text-emerald-300"></span>
+                                    </div>
+                                    <form onsubmit="redeemDirectCoupon(event)" autocomplete="off" class="flex gap-2">
+                                        <input id="wallet-direct-coupon-input" name="portal_coupon_redeem" type="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" placeholder="Masukkan kode kupon (misal: SALDO5000)" class="flex-1 px-3.5 py-2.5 rounded-2xl bg-white/10 border border-white/20 text-white placeholder-indigo-200/70 text-xs font-black uppercase tracking-wider outline-none focus:border-amber-400">
+                                        <button type="submit" id="wallet-direct-coupon-btn" class="px-4 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs shrink-0 transition-all">
+                                            Redeem
+                                        </button>
+                                    </form>
+                                    <!-- Etalase Kupon Aktif yang Dipublish Admin -->
+                                    <div id="wallet-available-coupons-box" class="space-y-1.5 pt-1"></div>
+                                </div>
+                            </div>
+
+                            <!-- Statistik Akun -->
+                            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 flex flex-col justify-between gap-4 shadow-sm">
+                                <h3 class="font-extrabold text-base flex items-center gap-2">
+                                    <i class="fa-solid fa-chart-line text-indigo-500"></i> Ringkasan Pemain
+                                </h3>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/70">
+                                        <div class="text-[11px] text-slate-400 font-semibold">Poin Peringkat</div>
+                                        <div id="wallet-stat-points" class="text-xl font-black text-indigo-500 mt-0.5">0</div>
+                                    </div>
+                                    <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/70">
+                                        <div class="text-[11px] text-slate-400 font-semibold">Item Dimiliki</div>
+                                        <div id="wallet-stat-items" class="text-xl font-black text-emerald-500 mt-0.5">0</div>
+                                    </div>
+                                    <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/70">
+                                        <div class="text-[11px] text-slate-400 font-semibold">Prestasi</div>
+                                        <div id="wallet-stat-achievements" class="text-xl font-black text-amber-500 mt-0.5">0</div>
+                                    </div>
+                                    <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/70">
+                                        <div class="text-[11px] text-slate-400 font-semibold">Cloud Save</div>
+                                        <div id="wallet-stat-saves" class="text-xl font-black text-purple-500 mt-0.5">0</div>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="syncAllKeysToSupabase(true)" class="w-full py-2.5 rounded-2xl bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 font-bold text-xs transition-all">
+                                    <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i>Sinkronkan Data ke Supabase
                                 </button>
                             </div>
                         </div>
@@ -1140,7 +1290,7 @@
     <!-- ==================== JAVASCRIPT UTAMA PORTAL ==================== -->
     <script>
         const STORAGE_KEY = 'gamezone_id_state_v5_supabase';
-        const DEFAULT_SUPABASE_URL = 'https://wivfovoflzploizaiffs.supabase.co';
+        const DEFAULT_SUPABASE_URL = 'https://wivfovoflzploizaiffs.supabase.co/rest/v1/';
         const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_JKwaA5BHV-3Gqzf32sr71A_INpWjc36';
 
         const BUILTIN_SPACE_HTML = `<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;background:#090d16;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;overflow:hidden}canvas{background:radial-gradient(circle at center,#16213e,#090d16);border:2px solid #334155;border-radius:16px;max-width:95vw;max-height:72vh}#hud{display:flex;gap:16px;margin-bottom:10px;font-weight:bold;font-size:14px}button{background:#4f46e5;color:#fff;border:none;padding:8px 14px;border-radius:10px;font-weight:bold;cursor:pointer}</style></head><body><div id="hud"><span>Skor: <b id="sc">0</b></span><span>Senjata: <b id="wp">Laser Standar</b></span><button onclick="buyLaser()">Upgrade Plasma (Rp 10.000)</button></div><canvas id="c" width="420" height="520"></canvas><script>
@@ -4476,6 +4626,33 @@ END $$;`;
                         renderOnlinePlayers();
                     }
                 }, 4000);
+
+                // Detektor Pembaruan Kode Otomatis (Commit GitHub / Deploy Vercel)
+                let initialPageBuildHash = null;
+                const checkPortalCodeUpdate = async () => {
+                    try {
+                        if (!window.location.protocol.startsWith('http')) return;
+                        const sep = window.location.search ? '&' : '?';
+                        const res = await fetch(`${window.location.pathname}${window.location.search}${sep}_gz_chk=${Date.now()}`, {
+                            cache: 'no-store',
+                            headers: { 'Cache-Control': 'no-cache' }
+                        });
+                        if (!res.ok) return;
+                        const htmlText = await res.text();
+                        const currentHash = `${htmlText.length}_${htmlText.slice(0, 120)}_${htmlText.slice(-120)}`;
+                        if (initialPageBuildHash === null) {
+                            initialPageBuildHash = currentHash;
+                        } else if (initialPageBuildHash !== currentHash) {
+                            initialPageBuildHash = currentHash;
+                            showToast('🚀 Pembaruan sistem portal terdeteksi! Memuat versi terbaru...', 'info');
+                            setTimeout(() => {
+                                window.location.reload();
+                            }, 1500);
+                        }
+                    } catch (e) {}
+                };
+                checkPortalCodeUpdate();
+                setInterval(checkPortalCodeUpdate, 15000);
             } catch (err) {
                 console.error('Kesalahan inisialisasi portal:', err);
             }
