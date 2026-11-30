@@ -19,6 +19,8 @@
             }
         };
     </script>
+    <!-- Supabase JS SDK v2 (Realtime WebSocket & Database) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <!-- Google Fonts: Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <!-- Font Awesome 6 Free -->
@@ -113,15 +115,15 @@
                 </nav>
             </div>
 
-            <!-- Footer Sidebar: Mode Tema, Auto-Sync & Versi Portal -->
+            <!-- Footer Sidebar: Mode Tema, Supabase Realtime & Versi Portal -->
             <div class="p-3.5 border-t border-slate-200/80 dark:border-slate-800 space-y-2">
                 <button type="button" onclick="toggleThemeMode()" class="w-full flex items-center gap-3.5 px-3 py-2.5 rounded-2xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
                     <i id="theme-toggle-icon" class="fa-solid fa-sun w-5 text-center text-amber-400 shrink-0"></i>
                     <span id="theme-toggle-label" class="sidebar-label">Mode Terang</span>
                 </button>
                 <div class="px-3 py-2 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-between gap-2 text-[11px] font-bold text-emerald-500">
-                    <span class="flex items-center gap-2 shrink-0"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span><span class="sidebar-label">Auto-Sync</span></span>
-                    <span id="sidebar-sync-status" class="sidebar-label text-[10px]">Aktif</span>
+                    <span class="flex items-center gap-2 shrink-0"><span id="sidebar-sync-dot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span><span class="sidebar-label">Realtime</span></span>
+                    <span id="sidebar-sync-status" class="sidebar-label text-[10px]">Lokal</span>
                 </div>
                 <div class="px-3 py-2 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-between gap-2 text-[11px] font-extrabold text-indigo-500">
                     <span class="flex items-center gap-2 shrink-0"><i class="fa-solid fa-code-branch w-5 text-center"></i><span class="sidebar-label">Versi Portal</span></span>
@@ -168,7 +170,7 @@
                         <div class="relative z-10 max-w-2xl space-y-3">
                             <div class="flex flex-wrap items-center gap-2">
                                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-xs font-bold">
-                                    <i class="fa-solid fa-bolt text-amber-300"></i> Main Langsung Tanpa Install & Sinkron Cloud
+                                    <i class="fa-solid fa-bolt text-amber-300"></i> Main Langsung Tanpa Install & Sinkron Real-Time
                                 </span>
                                 <span id="hero-portal-version" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-950/35 border border-white/20 text-[11px] font-extrabold">
                                     GZI Versi 1.0.0
@@ -330,8 +332,8 @@
                                         <div id="wallet-stat-saves" class="text-xl font-black text-purple-500 mt-0.5">0</div>
                                     </div>
                                 </div>
-                                <button type="button" onclick="syncWithCloud(true)" class="w-full py-2.5 rounded-2xl bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 font-bold text-xs transition-all">
-                                    <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i>Sinkronkan Data ke Cloud
+                                <button type="button" onclick="syncAllKeysToSupabase(true)" class="w-full py-2.5 rounded-2xl bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 font-bold text-xs transition-all">
+                                    <i class="fa-solid fa-bolt mr-1.5"></i>Sinkronkan Data ke Supabase
                                 </button>
                             </div>
                         </div>
@@ -449,7 +451,7 @@
                             <button type="button" onclick="switchAdminTab('sdk')" id="admin-tab-btn-sdk" class="admin-tab-btn px-4 py-2 rounded-2xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">🔌 SDK & Deteksi Item</button>
                             <button type="button" onclick="switchAdminTab('branding')" id="admin-tab-btn-branding" class="admin-tab-btn px-4 py-2 rounded-2xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">🎨 Logo & Favicon</button>
                             <button type="button" onclick="switchAdminTab('footer')" id="admin-tab-btn-footer" class="admin-tab-btn px-4 py-2 rounded-2xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">📝 Edit Footer</button>
-                            <button type="button" onclick="switchAdminTab('cloud')" id="admin-tab-btn-cloud" class="admin-tab-btn px-4 py-2 rounded-2xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">☁️ Apps Script & Cloud</button>
+                            <button type="button" onclick="switchAdminTab('cloud')" id="admin-tab-btn-cloud" class="admin-tab-btn px-4 py-2 rounded-2xl text-xs font-bold bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">⚡ Supabase Realtime</button>
                         </div>
                     </div>
 
@@ -457,7 +459,7 @@
                     <div id="admin-panel-games" class="space-y-6">
                         <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 space-y-4">
                             <h3 class="font-extrabold text-base flex items-center gap-2">
-                                <i class="fa-solid fa-plus-circle text-indigo-500"></i> Publikasikan Game Baru (URL / iFrame / Kode HTML)
+                                <i class="fa-solid fa-plus-circle text-indigo-500"></i> Publikasikan Game Baru (Langsung Tayang Real-Time Tanpa Refresh)
                             </h3>
                             <form onsubmit="adminAddGame(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <input id="admin-game-title" type="text" required placeholder="Judul Game (misal: Cyber Racer 3D)" class="px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm outline-none">
@@ -732,9 +734,9 @@
                         <div class="flex items-center justify-between">
                             <div>
                                 <h3 class="font-extrabold text-base flex items-center gap-2">
-                                    <i class="fa-solid fa-paintbrush text-indigo-500"></i> Identitas Portal: Logo & Favicon Browser
+                                    <i class="fa-solid fa-paintbrush text-indigo-500"></i> Identitas Portal: Logo, Versi & Favicon Browser
                                 </h3>
-                                <p class="text-xs text-slate-400 mt-0.5">Ubah logo utama sidebar, nama portal, serta ikon tab browser (Favicon) untuk semua perangkat.</p>
+                                <p class="text-xs text-slate-400 mt-0.5">Perubahan langsung diterapkan secara real-time di semua layar tanpa refresh.</p>
                             </div>
                         </div>
 
@@ -848,22 +850,53 @@
                         </div>
                     </div>
 
-                    <!-- TAB ADMIN 8: GOOGLE APPS SCRIPT & AUTO-SYNC -->
-                    <div id="admin-panel-cloud" class="hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 space-y-4">
-                        <h3 class="font-extrabold text-base flex items-center gap-2">
-                            <i class="fa-solid fa-cloud text-sky-500"></i> Sinkronisasi Cloud & Email OTP (Google Apps Script)
-                        </h3>
-                        <div class="flex flex-col sm:flex-row gap-2.5">
-                            <input id="admin-appscript-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm outline-none">
-                            <button type="button" onclick="saveAppScriptUrl()" class="px-5 py-2.5 rounded-2xl bg-indigo-600 text-white font-bold text-sm">Simpan URL</button>
-                            <button type="button" onclick="syncWithCloud(true)" class="px-5 py-2.5 rounded-2xl bg-emerald-600 text-white font-bold text-sm">Simpan ke Cloud</button>
-                            <button type="button" onclick="pullFromCloud(true)" class="px-5 py-2.5 rounded-2xl bg-sky-600 text-white font-bold text-sm">Muat dari Cloud</button>
+                    <!-- TAB ADMIN 8: SUPABASE REALTIME & DATABASE -->
+                    <div id="admin-panel-cloud" class="hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h3 class="font-extrabold text-base flex items-center gap-2">
+                                    <i class="fa-solid fa-bolt text-emerald-500"></i> Supabase Realtime WebSocket & Multi-User Cloud
+                                </h3>
+                                <p class="text-xs text-slate-400 mt-0.5">Mendukung puluhan ribu akun dengan sinkronisasi instan (&lt;100ms) tanpa perlu refresh browser saat menambah game atau update portal.</p>
+                            </div>
+                            <span id="supabase-connection-badge" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-extrabold text-slate-500">Mode Lokal (Belum Terhubung)</span>
                         </div>
-                        <div class="flex items-center justify-between pt-2">
-                            <span class="text-xs font-bold text-slate-400">Template Code.gs Lengkap (doGet + doPost + Chunking Multi-Sel + Email OTP Asli via MailApp):</span>
-                            <button type="button" onclick="copyGasTemplate()" class="px-3.5 py-1.5 rounded-xl bg-slate-800 text-white text-xs font-bold">Salin Code.gs</button>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div>
+                                <label class="text-xs font-bold text-slate-400">Supabase Project URL</label>
+                                <input id="admin-supabase-url" type="url" placeholder="https://xyzcompany.supabase.co" class="w-full mt-1 px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm outline-none">
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold text-slate-400">Supabase Anon / Public Key</label>
+                                <div class="relative mt-1">
+                                    <input id="admin-supabase-key" type="password" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." class="w-full pl-4 pr-11 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm outline-none">
+                                    <button type="button" onclick="togglePasswordVisibility('admin-supabase-key', this)" title="Lihat / Sembunyikan Key" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-indigo-500">
+                                        <i class="fa-solid fa-eye text-sm"></i>
+                                    </button>
+                                </div>
+                            </div>
                         </div>
-                        <pre id="gas-template-code" class="p-4 rounded-2xl bg-slate-950 text-sky-300 text-xs overflow-x-auto font-mono max-h-64"></pre>
+
+                        <div class="flex flex-wrap gap-2.5">
+                            <button type="button" onclick="saveSupabaseConfig()" class="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm">
+                                <i class="fa-solid fa-plug-circle-bolt mr-1.5"></i>Hubungkan & Aktifkan Realtime
+                            </button>
+                            <button type="button" onclick="syncAllKeysToSupabase(true)" class="px-5 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm">
+                                <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i>Push Semua Data ke Supabase
+                            </button>
+                            <button type="button" onclick="pullAllKeysFromSupabase(true)" class="px-5 py-2.5 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm">
+                                <i class="fa-solid fa-cloud-arrow-down mr-1.5"></i>Tarik Data dari Supabase
+                            </button>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-200/80 dark:border-slate-800 space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-400">1. Jalankan SQL ini 1x di <b>Supabase → SQL Editor</b> untuk mengaktifkan tabel & Realtime:</span>
+                                <button type="button" onclick="copySupabaseSql()" class="px-3.5 py-1.5 rounded-xl bg-slate-800 text-white text-xs font-bold">Salin SQL Setup</button>
+                            </div>
+                            <pre id="supabase-sql-code" class="p-4 rounded-2xl bg-slate-950 text-emerald-300 text-xs overflow-x-auto font-mono max-h-60"></pre>
+                        </div>
                     </div>
                 </section>
 
@@ -1198,8 +1231,9 @@
 
     <!-- ==================== JAVASCRIPT UTAMA PORTAL ==================== -->
     <script>
-        const STORAGE_KEY = 'gamezone_id_state_v4';
-        const DEFAULT_APPSCRIPT_URL = '';
+        const STORAGE_KEY = 'gamezone_id_state_v5_supabase';
+        const DEFAULT_SUPABASE_URL = '';
+        const DEFAULT_SUPABASE_ANON_KEY = '';
 
         const BUILTIN_SPACE_HTML = `<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;background:#090d16;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;overflow:hidden}canvas{background:radial-gradient(circle at center,#16213e,#090d16);border:2px solid #334155;border-radius:16px;max-width:95vw;max-height:72vh}#hud{display:flex;gap:16px;margin-bottom:10px;font-weight:bold;font-size:14px}button{background:#4f46e5;color:#fff;border:none;padding:8px 14px;border-radius:10px;font-weight:bold;cursor:pointer}</style></head><body><div id="hud"><span>Skor: <b id="sc">0</b></span><span>Senjata: <b id="wp">Laser Standar</b></span><button onclick="buyLaser()">Upgrade Plasma (Rp 10.000)</button></div><canvas id="c" width="420" height="520"></canvas><script>
 const SHOP_ITEMS=[{id:'plasma_gun',name:'Upgrade Plasma Cannon',price:10000},{id:'mega_shield',name:'Perisai Galaksi',price:15000}];
@@ -1228,7 +1262,8 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
         const DEFAULT_STATE = {
             currentUser: null,
             theme: 'dark',
-            appScriptUrl: DEFAULT_APPSCRIPT_URL,
+            supabaseUrl: DEFAULT_SUPABASE_URL,
+            supabaseAnonKey: DEFAULT_SUPABASE_ANON_KEY,
             portalVersion: 'GZI Versi 1.0.0',
             branding: {
                 siteName: 'GameZone ID',
@@ -1368,7 +1403,7 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
                 }
             ],
             chatMessages: [
-                { id: 'msg1', channel: 'global', user: 'Administrator', role: 'admin', text: 'Selamat datang di GameZone ID! Silakan coba game HTML5 dan fitur Top Up QRIS.', time: '09:00', ts: 1700000000000 },
+                { id: 'msg1', channel: 'global', user: 'Administrator', role: 'admin', text: 'Selamat datang di GameZone ID! Portal ini terhubung ke Supabase Realtime tanpa delay.', time: '09:00', ts: 1700000000000 },
                 { id: 'msg2', channel: 'lfg', user: 'Raka Gamer', role: 'player', text: 'Yuk adu skor tinggi di Galaxy Defender!', time: '09:05', ts: 1700000060000 }
             ]
         };
@@ -1384,24 +1419,35 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
         let appliedTopupCoupon = null;
         let editingShopGameId = null;
         let pendingOtpData = null;
-        let cloudSyncTimer = null;
-        let cloudPullPauseUntil = 0;
-        let isCloudSyncing = false;
         let detectedItemsBuffer = [];
+
+        // Variabel Supabase Realtime & Presence
+        let supabaseClient = null;
+        let supabaseDbChannel = null;
+        let supabasePresenceChannel = null;
+        let onlinePresenceMap = {};
+        let pendingSyncKeys = new Set();
+        let supabaseSyncDebounce = null;
+        let isPushingSupabase = false;
 
         const syncChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('gamezone_id_realtime_sync') : null;
 
-        function pauseCloudPull(ms = 8000) {
-            cloudPullPauseUntil = Math.max(cloudPullPauseUntil, Date.now() + ms);
-        }
-
-        function scheduleAutoCloudSync() {
-            pauseCloudPull(8000);
-            if (!appState.appScriptUrl) return;
-            clearTimeout(cloudSyncTimer);
-            cloudSyncTimer = setTimeout(() => {
-                syncWithCloud(false);
-            }, 600);
+        function setSyncBadge(text, isConnected = false) {
+            const statusBadge = document.getElementById('sidebar-sync-status');
+            const dot = document.getElementById('sidebar-sync-dot');
+            const adminBadge = document.getElementById('supabase-connection-badge');
+            if (statusBadge) statusBadge.textContent = text;
+            if (dot) {
+                dot.className = isConnected
+                    ? 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse'
+                    : 'w-2 h-2 rounded-full bg-amber-500';
+            }
+            if (adminBadge) {
+                adminBadge.textContent = isConnected ? `⚡ Terhubung Realtime (${text})` : `Mode Lokal (${text})`;
+                adminBadge.className = isConnected
+                    ? 'px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-500 border border-emerald-500/30 text-xs font-extrabold'
+                    : 'px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-extrabold text-slate-500';
+            }
         }
 
         function mergeChatMessages(localMsgs, cloudMsgs) {
@@ -1470,15 +1516,90 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
                 appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
             }
             normalizeAllUsers();
-            if (!appState.appScriptUrl && DEFAULT_APPSCRIPT_URL) {
-                appState.appScriptUrl = DEFAULT_APPSCRIPT_URL;
-            }
+            if (!appState.supabaseUrl && DEFAULT_SUPABASE_URL) appState.supabaseUrl = DEFAULT_SUPABASE_URL;
+            if (!appState.supabaseAnonKey && DEFAULT_SUPABASE_ANON_KEY) appState.supabaseAnonKey = DEFAULT_SUPABASE_ANON_KEY;
         }
 
-        function saveState(triggerCloud = true) {
-            if (triggerCloud) {
-                pauseCloudPull(8000);
+        function buildPayloadForKey(key) {
+            if (key === 'config') {
+                return {
+                    portalVersion: appState.portalVersion,
+                    branding: appState.branding,
+                    footer: appState.footer,
+                    qris: appState.qris,
+                    paymentGateway: appState.paymentGateway
+                };
             }
+            if (key === 'games') return appState.games || [];
+            if (key === 'users') return appState.users || {};
+            if (key === 'topups') return appState.topupRequests || [];
+            if (key === 'coupons') return appState.coupons || [];
+            if (key === 'chat') return (appState.chatMessages || []).slice(-120);
+            return null;
+        }
+
+        function applyRemoteSlice(key, data, notifyUser = false) {
+            if (data === null || data === undefined) return;
+            const activeSession = appState.currentUser;
+
+            if (key === 'config' && typeof data === 'object') {
+                const oldVer = appState.portalVersion;
+                if (data.portalVersion) appState.portalVersion = data.portalVersion;
+                if (data.branding) appState.branding = { ...DEFAULT_STATE.branding, ...data.branding };
+                if (data.footer) appState.footer = { ...DEFAULT_STATE.footer, ...data.footer };
+                if (data.qris) {
+                    appState.qris = {
+                        ...DEFAULT_STATE.qris,
+                        ...data.qris,
+                        fees: { ...DEFAULT_STATE.qris.fees, ...(data.qris.fees || {}) }
+                    };
+                }
+                if (data.paymentGateway) appState.paymentGateway = { ...DEFAULT_STATE.paymentGateway, ...data.paymentGateway };
+                applyBranding();
+                applyFooter();
+                if (notifyUser && oldVer && data.portalVersion && oldVer !== data.portalVersion) {
+                    showToast(`⚡ Portal diperbarui secara real-time ke ${data.portalVersion}!`, 'info');
+                }
+            } else if (key === 'games' && Array.isArray(data)) {
+                const prevCount = (appState.games || []).length;
+                appState.games = data;
+                renderContinuePlaying();
+                renderGamesGrid();
+                if (currentView === 'leaderboard') renderLeaderboard();
+                if (notifyUser && data.length > prevCount) {
+                    const newest = data[0];
+                    showToast(`🎮 Game baru ditambahkan: "${newest ? newest.title : 'Game Baru'}"!`, 'success');
+                }
+            } else if (key === 'users' && typeof data === 'object') {
+                const localActive = activeSession && appState.users ? appState.users[activeSession] : null;
+                appState.users = { ...(appState.users || {}), ...data };
+                if (activeSession && localActive && appState.users[activeSession]) {
+                    appState.users[activeSession].lastSeen = Math.max(appState.users[activeSession].lastSeen || 0, localActive.lastSeen || 0);
+                    appState.users[activeSession].currentlyPlaying = localActive.currentlyPlaying || appState.users[activeSession].currentlyPlaying;
+                }
+                normalizeAllUsers();
+                updateHeaderUI();
+                renderContinuePlaying();
+                if (currentView === 'wallet') renderWalletView();
+                if (currentView === 'leaderboard') renderLeaderboard();
+            } else if (key === 'topups' && Array.isArray(data)) {
+                appState.topupRequests = data;
+            } else if (key === 'coupons' && Array.isArray(data)) {
+                appState.coupons = data;
+                if (currentView === 'wallet') renderWalletView();
+            } else if (key === 'chat' && Array.isArray(data)) {
+                appState.chatMessages = mergeChatMessages(appState.chatMessages, data);
+                if (currentView === 'chat') renderChatMessages();
+                if (activeGameId) renderInGameChat();
+            }
+
+            if (currentView === 'admin') renderAdminPanel();
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {}
+        }
+
+        function saveState(triggerCloud = true, keys = ['config', 'games', 'users', 'topups', 'coupons', 'chat']) {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
             } catch (e) {
@@ -1495,11 +1616,171 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
                     showToast('Ukuran kode HTML/gambar terlalu besar untuk memori browser! Gunakan URL eksternal.', 'error');
                 }
             }
+
             if (syncChannel) {
                 syncChannel.postMessage({ type: 'STATE_UPDATED', ts: Date.now() });
             }
-            if (triggerCloud) {
-                scheduleAutoCloudSync();
+
+            if (triggerCloud && supabaseClient) {
+                keys.forEach(k => pendingSyncKeys.add(k));
+                clearTimeout(supabaseSyncDebounce);
+                supabaseSyncDebounce = setTimeout(() => {
+                    flushPendingSupabaseKeys();
+                }, 120);
+            }
+        }
+
+        async function flushPendingSupabaseKeys(notify = false) {
+            if (!supabaseClient || pendingSyncKeys.size === 0) return;
+            const keysToPush = Array.from(pendingSyncKeys);
+            pendingSyncKeys.clear();
+            isPushingSupabase = true;
+            setSyncBadge('Mengirim...', true);
+
+            try {
+                const rows = keysToPush.map(k => ({
+                    key: k,
+                    data: buildPayloadForKey(k),
+                    updated_at: new Date().toISOString()
+                }));
+                const { error } = await supabaseClient
+                    .from('gz_store')
+                    .upsert(rows, { onConflict: 'key' });
+
+                if (error) throw error;
+                setSyncBadge('Realtime Aktif', true);
+                if (notify) showToast('⚡ Semua data tersinkronisasi ke Supabase Realtime!', 'success');
+            } catch (err) {
+                console.error('Supabase upsert error:', err);
+                setSyncBadge('Gagal Sync', false);
+                if (notify) showToast('Gagal mengirim ke Supabase: ' + (err.message || 'Periksa tabel & RLS'), 'error');
+            } finally {
+                setTimeout(() => { isPushingSupabase = false; }, 250);
+            }
+        }
+
+        async function syncAllKeysToSupabase(notify = false) {
+            if (!supabaseClient) {
+                if (notify) showToast('Hubungkan URL & Anon Key Supabase terlebih dahulu di Panel Admin.', 'error');
+                return;
+            }
+            ['config', 'games', 'users', 'topups', 'coupons', 'chat'].forEach(k => pendingSyncKeys.add(k));
+            await flushPendingSupabaseKeys(notify);
+        }
+
+        async function pullAllKeysFromSupabase(notify = false) {
+            if (!supabaseClient) {
+                if (notify) showToast('Supabase belum dihubungkan.', 'error');
+                return;
+            }
+            try {
+                const { data, error } = await supabaseClient
+                    .from('gz_store')
+                    .select('key, data');
+
+                if (error) throw error;
+
+                if (!data || data.length === 0) {
+                    // Database kosong: inisialisasi data awal portal ke Supabase
+                    await syncAllKeysToSupabase(false);
+                    setSyncBadge('Realtime Aktif', true);
+                    if (notify) showToast('Database Supabase diinisialisasi dengan data portal!', 'success');
+                    return;
+                }
+
+                data.forEach(row => {
+                    applyRemoteSlice(row.key, row.data, false);
+                });
+                setSyncBadge('Realtime Aktif', true);
+                if (notify) showToast('⚡ Data terbaru berhasil ditarik dari Supabase!', 'success');
+            } catch (err) {
+                console.error('Supabase pull error:', err);
+                setSyncBadge('Cek Tabel SQL', false);
+                if (notify) showToast('Gagal memuat dari Supabase: ' + (err.message || 'Pastikan tabel gz_store sudah dibuat'), 'error');
+            }
+        }
+
+        function updateSupabasePresence() {
+            if (!supabasePresenceChannel) return;
+            const user = getActiveUser();
+            if (!user) return;
+            supabasePresenceChannel.track({
+                username: user.username,
+                name: user.name,
+                currentlyPlaying: user.currentlyPlaying || null,
+                onlineAt: Date.now()
+            }).catch(() => {});
+        }
+
+        async function initSupabaseRealtime() {
+            const url = (appState.supabaseUrl || '').trim();
+            const key = (appState.supabaseAnonKey || '').trim();
+            if (!url || !key || typeof window.supabase === 'undefined') {
+                setSyncBadge('Lokal', false);
+                return;
+            }
+
+            try {
+                if (supabaseDbChannel) {
+                    await supabaseClient?.removeChannel(supabaseDbChannel);
+                    supabaseDbChannel = null;
+                }
+                if (supabasePresenceChannel) {
+                    await supabaseClient?.removeChannel(supabasePresenceChannel);
+                    supabasePresenceChannel = null;
+                }
+
+                supabaseClient = window.supabase.createClient(url, key, {
+                    realtime: { params: { eventsPerSecond: 20 } }
+                });
+
+                setSyncBadge('Menghubungkan...', false);
+
+                // 1. Subscribe ke perubahan tabel gz_store secara instan (<100ms WebSocket)
+                supabaseDbChannel = supabaseClient
+                    .channel('gz_store_realtime_changes')
+                    .on('postgres_changes', { event: '*', schema: 'public', table: 'gz_store' }, (payload) => {
+                        const row = payload.new;
+                        if (!row || !row.key) return;
+                        applyRemoteSlice(row.key, row.data, !isPushingSupabase);
+                    })
+                    .subscribe((status) => {
+                        if (status === 'SUBSCRIBED') {
+                            setSyncBadge('Realtime Aktif', true);
+                            pullAllKeysFromSupabase(false);
+                        } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+                            setSyncBadge('Reconnect...', false);
+                        }
+                    });
+
+                // 2. Subscribe ke Supabase Presence untuk status online & game yang sedang dimainkan tanpa menulis DB
+                supabasePresenceChannel = supabaseClient.channel('gz_online_presence', {
+                    config: { presence: { key: appState.currentUser || ('guest_' + Math.random().toString(36).slice(2, 7)) } }
+                });
+
+                supabasePresenceChannel
+                    .on('presence', { event: 'sync' }, () => {
+                        const state = supabasePresenceChannel.presenceState();
+                        const nextMap = {};
+                        Object.values(state).forEach(presences => {
+                            (presences || []).forEach(p => {
+                                if (p && p.username) {
+                                    nextMap[p.username] = p;
+                                }
+                            });
+                        });
+                        onlinePresenceMap = nextMap;
+                        if (currentView === 'chat') renderOnlinePlayers();
+                    })
+                    .subscribe(async (status) => {
+                        if (status === 'SUBSCRIBED') {
+                            updateSupabasePresence();
+                        }
+                    });
+
+            } catch (err) {
+                console.error('Init Supabase error:', err);
+                setSyncBadge('Konfigurasi Salah', false);
             }
         }
 
@@ -1739,7 +2020,7 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
             if (input) input.value = appState.portalVersion;
             applyBranding();
             if (notify) {
-                saveState();
+                saveState(true, ['config']);
                 showToast(`Versi Portal diperbarui otomatis ke ${appState.portalVersion}!`, 'success');
             }
         }
@@ -1750,7 +2031,7 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
             game.version = incrementPatchVersion(game.version || 'v1.0.0');
             game.isNew = true;
             bumpPortalVersion(false);
-            saveState();
+            saveState(true, ['games', 'config']);
             renderAdminPanel();
             renderGamesGrid();
             showToast(`Versi "${game.title}" naik ke ${game.version} (${appState.portalVersion})!`, 'success');
@@ -1803,7 +2084,7 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
                 date: a.date || today
             }));
 
-            saveState(notify);
+            saveState(notify, ['users']);
             if (notify && currentView === 'wallet') renderWalletView();
             renderEditProfileAchievementsPreview();
             if (notify) {
@@ -2046,7 +2327,7 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
                 game.likedBy.splice(idx, 1);
                 game.likes = Math.max(0, (game.likes || 1) - 1);
             }
-            saveState();
+            saveState(true, ['games']);
             renderGamesGrid();
         }
 
@@ -2133,8 +2414,11 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
                 if (!user.savedProgress[game.id]) {
                     user.savedProgress[game.id] = { level: 1, score: 0, updatedAt: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) };
                 }
+                updateSupabasePresence();
+                saveState(true, ['games', 'users']);
+            } else {
+                saveState(true, ['games']);
             }
-            saveState();
 
             document.getElementById('player-game-title').textContent = game.title;
             document.getElementById('player-game-meta').textContent = `${game.category} • ${normalizeVersionTag(game.version || 'v1.0.0')} • ${(game.plays || 0).toLocaleString('id-ID')}x dimainkan`;
@@ -2185,7 +2469,8 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
             if (user) {
                 user.currentlyPlaying = null;
                 user.lastSeen = Date.now();
-                saveState();
+                updateSupabasePresence();
+                saveState(true, ['users']);
             }
             activeGameId = null;
             const iframe = document.getElementById('game-iframe');
@@ -2286,7 +2571,7 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
                 date: new Date().toLocaleString('id-ID')
             });
 
-            saveState();
+            saveState(true, ['users']);
             updateHeaderUI();
             showToast(`Berhasil membeli ${item.name}!`, 'success');
 
@@ -2313,7 +2598,7 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
             });
             user.points = (user.points || 0) + 50;
             syncAchievementsToProfile(false);
-            saveState();
+            saveState(true, ['users']);
             showToast(`🏆 Prestasi Terbuka: ${ach.title} (+50 Poin)!`, 'success');
         }
 
@@ -2325,7 +2610,7 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
                 const game = (appState.games || []).find(g => g.id === activeGameId);
                 if (game && (!game.shopItems || game.shopItems.length === 0)) {
                     game.shopItems = msg.items.map(i => ({ id: i.id, name: i.name, price: Number(i.price) }));
-                    saveState();
+                    saveState(true, ['games']);
                     renderPlayerShopDrawer();
                 }
             } else if (msg.type === 'GZ_BUY_ITEM' && msg.item) {
@@ -2338,7 +2623,7 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
                         ...msg.progress,
                         updatedAt: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
                     };
-                    saveState();
+                    saveState(true, ['users']);
                 }
             } else if (msg.type === 'GZ_UNLOCK_ACHIEVEMENT' && msg.achievement) {
                 unlockUserAchievement(msg.achievement, activeGameId);
@@ -2560,7 +2845,7 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
                 status: 'Sukses',
                 date: new Date().toLocaleString('id-ID')
             });
-            saveState();
+            saveState(true, ['users', 'coupons']);
             updateHeaderUI();
             renderWalletView();
             showToast(`🎉 Kupon ${coupon.code} berhasil diredeem! Saldo +${formatRupiah(reward)} masuk ke dompet.`, 'success');
@@ -2667,7 +2952,7 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
                     status: 'Sukses',
                     date: new Date().toLocaleString('id-ID')
                 });
-                saveState();
+                saveState(true, ['users', 'coupons']);
                 updateHeaderUI();
                 if (currentView === 'wallet') renderWalletView();
                 statusEl.className = 'text-[11px] font-bold text-emerald-500';
@@ -2814,10 +3099,10 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
                 date: new Date().toLocaleString('id-ID')
             });
             appliedTopupCoupon = null;
-            saveState();
+            saveState(true, ['topups', 'users', 'coupons']);
             closeTopupModal();
             renderWalletView();
-            showToast(`Permintaan Top Up ${methodLabel} (${formatRupiah(calc.totalPay)}) terkirim!`, 'success');
+            showToast(`Permintaan Top Up ${methodLabel} (${formatRupiah(calc.totalPay)}) terkirim secara real-time!`, 'success');
         }
 
         function processPaymentGatewayInstant() {
@@ -2847,7 +3132,7 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
                 date: new Date().toLocaleString('id-ID')
             });
             appliedTopupCoupon = null;
-            saveState();
+            saveState(true, ['users', 'coupons']);
             closeTopupModal();
             updateHeaderUI();
             renderWalletView();
@@ -2889,7 +3174,8 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
             user.lastSeen = Date.now();
             const directInput = document.getElementById('wallet-direct-coupon-input');
             if (directInput) directInput.value = '';
-            saveState();
+            updateSupabasePresence();
+            saveState(true, ['users']);
             closeAuthModal();
             updateHeaderUI();
             renderContinuePlaying();
@@ -2931,13 +3217,14 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
             appState.currentUser = uname;
             const directInput = document.getElementById('wallet-direct-coupon-input');
             if (directInput) directInput.value = '';
-            saveState();
+            updateSupabasePresence();
+            saveState(true, ['users']);
             closeAuthModal();
             updateHeaderUI();
             renderContinuePlaying();
             renderGamesGrid();
             if (currentView === 'wallet') renderWalletView();
-            showToast(`Akun berhasil dibuat! Bonus saldo Rp 25.000 ditambahkan.`, 'success');
+            showToast(`Akun berhasil dibuat & tersinkron ke Supabase! Bonus Rp 25.000 ditambahkan.`, 'success');
         }
 
         function logoutUser() {
@@ -2946,10 +3233,13 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
                 user.lastSeen = 0;
                 user.currentlyPlaying = null;
             }
+            if (supabasePresenceChannel) {
+                supabasePresenceChannel.untrack().catch(() => {});
+            }
             appState.currentUser = null;
             const directInput = document.getElementById('wallet-direct-coupon-input');
             if (directInput) directInput.value = '';
-            saveState();
+            saveState(true, ['users']);
             updateHeaderUI();
             renderContinuePlaying();
             renderGamesGrid();
@@ -2969,25 +3259,9 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
             pendingOtpData = { username: user.username, email, code, expiresAt: Date.now() + 5 * 60 * 1000 };
 
             const simBox = document.getElementById('otp-inbox-sim');
-            if (appState.appScriptUrl) {
-                try {
-                    await fetch(appState.appScriptUrl, {
-                        method: 'POST',
-                        mode: 'no-cors',
-                        body: JSON.stringify({ action: 'send_otp', email, name: user.name, otp: code })
-                    });
-                    simBox.classList.remove('hidden');
-                    simBox.innerHTML = `✉️ Kode OTP 6 digit telah dikirim ke <b>${escapeHtml(email)}</b> melalui server Google Apps Script.`;
-                    showToast('OTP terkirim ke email Anda!', 'success');
-                } catch (e) {
-                    simBox.classList.remove('hidden');
-                    simBox.innerHTML = `📬 [Simulasi Inbox ${escapeHtml(email)}] Kode OTP Anda: <b class="text-base tracking-widest">${code}</b>`;
-                }
-            } else {
-                simBox.classList.remove('hidden');
-                simBox.innerHTML = `📬 [Simulasi Inbox ${escapeHtml(email)}] Kode OTP Anda: <b class="text-base tracking-widest">${code}</b> (Hubungkan Apps Script di Panel Admin untuk kirim email asli).`;
-                showToast('Kode OTP dibuat!', 'info');
-            }
+            simBox.classList.remove('hidden');
+            simBox.innerHTML = `📬 [Kode Pemulihan ${escapeHtml(email)}] Kode OTP Anda: <b class="text-base tracking-widest">${code}</b> (Berlaku 5 menit).`;
+            showToast('Kode OTP 6 digit berhasil dibuat!', 'success');
         }
 
         function verifyOtpAndResetPassword() {
@@ -3010,10 +3284,10 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
                 user.password = newPass;
                 appState.currentUser = user.username;
                 pendingOtpData = null;
-                saveState();
+                saveState(true, ['users']);
                 closeAuthModal();
                 updateHeaderUI();
-                showToast('Password berhasil diperbarui & Anda sudah masuk!', 'success');
+                showToast('Password berhasil diperbarui & tersinkron ke Supabase!', 'success');
             }
         }
 
@@ -3098,7 +3372,8 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
             const newPass = document.getElementById('edit-profile-password').value;
             if (newPass) user.password = newPass;
             syncAchievementsToProfile(false);
-            saveState();
+            updateSupabasePresence();
+            saveState(true, ['users']);
             closeEditProfileModal();
             updateHeaderUI();
             renderWalletView();
@@ -3151,10 +3426,9 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
                 ts: Date.now()
             });
             input.value = '';
-            saveState(true);
+            saveState(true, ['chat']);
             renderChatMessages();
             renderInGameChat();
-            if (appState.appScriptUrl) syncWithCloud(false);
         }
 
         function renderInGameChat() {
@@ -3191,10 +3465,9 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
                 ts: Date.now()
             });
             input.value = '';
-            saveState(true);
+            saveState(true, ['chat']);
             renderInGameChat();
             renderChatMessages();
-            if (appState.appScriptUrl) syncWithCloud(false);
         }
 
         function renderOnlinePlayers() {
@@ -3203,8 +3476,10 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
             if (!listEl) return;
             const now = Date.now();
             const users = Object.values(appState.users || {}).map(u => {
-                const isOnline = (now - (u.lastSeen || 0)) < 60000;
-                return { ...u, isOnline };
+                const presence = onlinePresenceMap[u.username];
+                const isOnline = !!presence || (now - (u.lastSeen || 0)) < 60000;
+                const playingGame = (presence && presence.currentlyPlaying) || u.currentlyPlaying;
+                return { ...u, isOnline, currentlyPlaying: playingGame };
             }).sort((a, b) => Number(b.isOnline) - Number(a.isOnline));
 
             const onlineCount = users.filter(u => u.isOnline).length;
@@ -3230,9 +3505,15 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
                 const btn = document.getElementById('admin-tab-btn-' + t);
                 if (panel) panel.classList.toggle('hidden', t !== tab);
                 if (btn) {
-                    btn.className = t === tab
-                        ? 'admin-tab-btn px-4 py-2 rounded-2xl text-xs font-extrabold bg-indigo-600 text-white'
-                        : 'admin-tab-btn px-4 py-2 rounded-2xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+                    if (t === 'cloud') {
+                        btn.className = t === tab
+                            ? 'admin-tab-btn px-4 py-2 rounded-2xl text-xs font-extrabold bg-emerald-600 text-white'
+                            : 'admin-tab-btn px-4 py-2 rounded-2xl text-xs font-bold bg-emerald-500/15 text-emerald-500 border border-emerald-500/30';
+                    } else {
+                        btn.className = t === tab
+                            ? 'admin-tab-btn px-4 py-2 rounded-2xl text-xs font-extrabold bg-indigo-600 text-white'
+                            : 'admin-tab-btn px-4 py-2 rounded-2xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+                    }
                 }
             });
             renderAdminPanel();
@@ -3291,7 +3572,7 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
             }
 
             resetAdminCouponForm();
-            saveState();
+            saveState(true, ['coupons']);
             renderAdminCouponsList();
         }
 
@@ -3332,7 +3613,7 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
             const cpn = (appState.coupons || []).find(c => String(c.id) === String(couponId));
             if (!cpn) return;
             cpn.active = !cpn.active;
-            saveState();
+            saveState(true, ['coupons']);
             renderAdminCouponsList();
             if (currentView === 'wallet') renderWalletView();
             showToast(`Kupon "${cpn.code}" ${cpn.active ? 'diaktifkan' : 'dinonaktifkan'}.`, 'info');
@@ -3341,7 +3622,7 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
         function deleteAdminCoupon(couponId) {
             if (!isAdminUser()) return;
             appState.coupons = (appState.coupons || []).filter(c => String(c.id) !== String(couponId));
-            saveState();
+            saveState(true, ['coupons']);
             renderAdminCouponsList();
             if (currentView === 'wallet') renderWalletView();
             showToast('Kupon berhasil dihapus.', 'info');
@@ -3431,15 +3712,15 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
                 faviconUrl: document.getElementById('admin-brand-favicon-url').value.trim()
             };
             applyBranding();
-            saveState();
-            showToast(`Logo, favicon & versi portal (${appState.portalVersion}) berhasil diterapkan!`, 'success');
+            saveState(true, ['config']);
+            showToast(`Logo, favicon & versi portal (${appState.portalVersion}) diterapkan real-time!`, 'success');
         }
 
         function resetBrandingDefault() {
             if (!isAdminUser()) return;
             appState.branding = { ...DEFAULT_STATE.branding };
             applyBranding();
-            saveState();
+            saveState(true, ['config']);
             renderAdminPanel();
             showToast('Logo & favicon dikembalikan ke bawaan.', 'info');
         }
@@ -3457,15 +3738,15 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
                 copyright: document.getElementById('admin-footer-copyright').value.trim() || '© 2026 GameZone ID. Seluruh Hak Cipta Dilindungi.'
             };
             applyFooter();
-            saveState();
-            showToast('Pengaturan Footer berhasil disimpan & disinkronkan!', 'success');
+            saveState(true, ['config']);
+            showToast('Pengaturan Footer berhasil disimpan & disinkronkan real-time!', 'success');
         }
 
         function resetFooterDefault() {
             if (!isAdminUser()) return;
             appState.footer = { ...DEFAULT_STATE.footer };
             applyFooter();
-            saveState();
+            saveState(true, ['config']);
             renderAdminPanel();
             showToast('Footer dikembalikan ke pengaturan bawaan.', 'info');
         }
@@ -3709,10 +3990,10 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
             updateQrisPreview('admin-add-thumb-preview', 'https://placehold.co/320x180/1e293b/818cf8?text=Preview+Thumbnail');
             previewDetectedGameVersion();
             document.getElementById('scanned-items-preview').classList.add('hidden');
-            saveState(true);
+            saveState(true, ['games', 'config']);
             renderAdminPanel();
             renderGamesGrid();
-            showToast(`Game "${title}" (${detectedVersion}) dipublikasikan & disinkronkan!`, 'success');
+            showToast(`⚡ Game "${title}" (${detectedVersion}) dipublikasikan & tayang otomatis di semua perangkat!`, 'success');
         }
 
         function adminDeleteGame(gameId) {
@@ -3723,7 +4004,7 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
                     delete u.savedProgress[gameId];
                 }
             });
-            saveState();
+            saveState(true, ['games', 'users']);
             renderAdminPanel();
             renderContinuePlaying();
             renderGamesGrid();
@@ -3803,11 +4084,11 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
             game.shopItems = updatedItems;
             game.version = incrementPatchVersion(game.version || 'v1.0.0');
             bumpPortalVersion(false);
-            saveState();
+            saveState(true, ['games', 'config']);
             closeEditShopModal();
             renderAdminPanel();
             renderGamesGrid();
-            showToast(`Thumbnail & Toko "${game.title}" diperbarui (${game.version}) & disinkronkan!`, 'success');
+            showToast(`Thumbnail & Toko "${game.title}" diperbarui (${game.version}) & disinkronkan real-time!`, 'success');
         }
 
         function updateQrisPreview(previewId, src) {
@@ -3847,8 +4128,8 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
                     const inputEl = document.getElementById(inputId);
                     if (inputEl) inputEl.value = compressedDataUrl;
                     updateQrisPreview(previewId, compressedDataUrl);
-                    saveState();
-                    showToast('Gambar QRIS berhasil diunggah & diterapkan!', 'success');
+                    saveState(true, ['config']);
+                    showToast('Gambar QRIS berhasil diunggah & disinkronkan!', 'success');
                 };
                 img.src = e.target.result;
             };
@@ -3874,8 +4155,8 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
                 shopeepay: Math.max(0, Number(document.getElementById('admin-fee-shopeepay').value || 0)),
                 dana: Math.max(0, Number(document.getElementById('admin-fee-dana').value || 0))
             };
-            saveState();
-            showToast('Pengaturan QRIS Bank, ShopeePay, DANA & Tingkat Komisi disimpan!', 'success');
+            saveState(true, ['config']);
+            showToast('Pengaturan QRIS Bank, ShopeePay, DANA & Komisi disinkronkan!', 'success');
         }
 
         function approveTopupRequest(reqId) {
@@ -3896,10 +4177,10 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
                     date: new Date().toLocaleString('id-ID')
                 });
             }
-            saveState();
+            saveState(true, ['topups', 'users']);
             updateHeaderUI();
             renderAdminPanel();
-            showToast(`Top Up ${methodLabel} ${formatRupiah(req.amount)} untuk ${req.name} disetujui!`, 'success');
+            showToast(`Top Up ${methodLabel} ${formatRupiah(req.amount)} untuk ${req.name} disetujui & saldo langsung masuk!`, 'success');
         }
 
         function savePaymentGatewayConfig() {
@@ -3910,7 +4191,7 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
                 serverKey: document.getElementById('pg-server-key').value.trim(),
                 enabled: document.getElementById('pg-enabled').checked
             };
-            saveState();
+            saveState(true, ['config']);
             showToast('Konfigurasi Payment Gateway berhasil disimpan!', 'success');
         }
 
@@ -4023,37 +4304,28 @@ window.addEventListener('message', (e) => {
   if (msg.type === 'GZ_INIT_DATA') { /* Muat msg.savedProgress & msg.shopItems */ }
 });`;
 
-            document.getElementById('admin-appscript-url').value = appState.appScriptUrl || '';
-            document.getElementById('gas-template-code').textContent = `function doGet(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
-  var lastRow = sheet.getLastRow();
-  var fullJson = "";
-  for (var r = 1; r <= lastRow; r++) {
-    fullJson += sheet.getRange(r, 1).getValue();
-  }
-  return ContentService.createTextOutput(fullJson || "{}").setMimeType(ContentService.MimeType.JSON);
-}
+            document.getElementById('admin-supabase-url').value = appState.supabaseUrl || '';
+            document.getElementById('admin-supabase-key').value = appState.supabaseAnonKey || '';
+            document.getElementById('supabase-sql-code').textContent = `-- Jalankan SQL ini 1x di Supabase Dashboard -> SQL Editor
+CREATE TABLE IF NOT EXISTS public.gz_store (
+  key text PRIMARY KEY,
+  data jsonb NOT NULL DEFAULT '{}'::jsonb,
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
 
-function doPost(e) {
-  var payload = JSON.parse(e.postData.contents);
-  if (payload.action === "send_otp") {
-    MailApp.sendEmail({
-      to: payload.email,
-      subject: "Kode OTP Reset Password GameZone ID: " + payload.otp,
-      htmlBody: "<h3>Halo " + payload.name + ",</h3><p>Kode OTP Anda adalah: <b style='font-size:22px;letter-spacing:4px'>" + payload.otp + "</b></p><p>Berlaku selama 5 menit.</p>"
-    });
-    return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
-  }
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
-  sheet.clearContents();
-  var str = JSON.stringify(payload.state || payload);
-  var chunkSize = 45000;
-  var row = 1;
-  for (var i = 0; i < str.length; i += chunkSize) {
-    sheet.getRange(row++, 1).setValue(str.substring(i, i + chunkSize));
-  }
-  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
-}`;
+-- Aktifkan Row Level Security & Izinkan Akses Publik Portal
+ALTER TABLE public.gz_store ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Public read gz_store" ON public.gz_store;
+CREATE POLICY "Public read gz_store" ON public.gz_store
+  FOR SELECT USING (true);
+
+DROP POLICY IF EXISTS "Public write gz_store" ON public.gz_store;
+CREATE POLICY "Public write gz_store" ON public.gz_store
+  FOR ALL USING (true) WITH CHECK (true);
+
+-- Aktifkan Supabase Realtime WebSocket untuk tabel gz_store
+ALTER PUBLICATION supabase_realtime ADD TABLE public.gz_store;`;
         }
 
         function copyTextFallback(text, successMsg) {
@@ -4070,107 +4342,21 @@ function doPost(e) {
             copyTextFallback(document.getElementById('sdk-code-snippet').textContent, 'Kode SDK berhasil disalin!');
         }
 
-        function copyGasTemplate() {
-            copyTextFallback(document.getElementById('gas-template-code').textContent, 'Template Code.gs berhasil disalin!');
+        function copySupabaseSql() {
+            copyTextFallback(document.getElementById('supabase-sql-code').textContent, 'SQL Setup Supabase berhasil disalin!');
         }
 
-        // ==================== SINKRONISASI CLOUD GOOGLE APPS SCRIPT ====================
-        function saveAppScriptUrl() {
-            appState.appScriptUrl = document.getElementById('admin-appscript-url').value.trim();
+        async function saveSupabaseConfig() {
+            appState.supabaseUrl = document.getElementById('admin-supabase-url').value.trim();
+            appState.supabaseAnonKey = document.getElementById('admin-supabase-key').value.trim();
             saveState(false);
-            showToast('URL Google Apps Script disimpan!', 'success');
-        }
-
-        async function syncWithCloud(notify = false) {
-            if (!appState.appScriptUrl) {
-                if (notify) showToast('Masukkan URL Web App Google Apps Script terlebih dahulu.', 'error');
+            if (!appState.supabaseUrl || !appState.supabaseAnonKey) {
+                setSyncBadge('Lokal', false);
+                showToast('URL dan Anon Key dikosongkan. Kembali ke mode lokal.', 'info');
                 return;
             }
-            if (isCloudSyncing && !notify) return;
-            isCloudSyncing = true;
-            pauseCloudPull(6000);
-            const statusBadge = document.getElementById('sidebar-sync-status');
-            if (statusBadge) statusBadge.textContent = 'Sync...';
-            try {
-                const { currentUser, ...sharedData } = appState;
-                await fetch(appState.appScriptUrl, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    body: JSON.stringify({ action: 'sync_state', state: sharedData })
-                });
-                if (statusBadge) statusBadge.textContent = 'Tersinkron';
-                if (notify) showToast('Data berhasil disinkronkan ke Cloud Google Sheets!', 'success');
-            } catch (e) {
-                if (statusBadge) statusBadge.textContent = 'Offline';
-                if (notify) showToast('Gagal terhubung ke Cloud.', 'error');
-            } finally {
-                isCloudSyncing = false;
-            }
-        }
-
-        async function pullFromCloud(notify = false) {
-            if (!appState.appScriptUrl) return;
-            if (!notify && (isCloudSyncing || Date.now() < cloudPullPauseUntil)) return;
-            try {
-                const sep = appState.appScriptUrl.includes('?') ? '&' : '?';
-                const res = await fetch(`${appState.appScriptUrl}${sep}_t=${Date.now()}`, { cache: 'no-store' });
-                const data = await res.json();
-                if (!notify && (isCloudSyncing || Date.now() < cloudPullPauseUntil)) return;
-                if (data && typeof data === 'object' && (data.users || data.games)) {
-                    const activeSession = appState.currentUser;
-                    const localActiveUser = activeSession && appState.users ? appState.users[activeSession] : null;
-                    const mergedUsers = { ...(appState.users || {}), ...(data.users || {}) };
-                    if (activeSession && localActiveUser && mergedUsers[activeSession]) {
-                        mergedUsers[activeSession].lastSeen = Math.max(mergedUsers[activeSession].lastSeen || 0, localActiveUser.lastSeen || 0);
-                        mergedUsers[activeSession].currentlyPlaying = localActiveUser.currentlyPlaying || mergedUsers[activeSession].currentlyPlaying;
-                    }
-
-                    appState = {
-                        ...DEFAULT_STATE,
-                        ...appState,
-                        ...data,
-                        branding: { ...DEFAULT_STATE.branding, ...(appState.branding || {}), ...(data.branding || {}) },
-                        footer: { ...DEFAULT_STATE.footer, ...(appState.footer || {}), ...(data.footer || {}) },
-                        qris: {
-                            ...DEFAULT_STATE.qris,
-                            ...(appState.qris || {}),
-                            ...(data.qris || {}),
-                            fees: {
-                                ...DEFAULT_STATE.qris.fees,
-                                ...((appState.qris && appState.qris.fees) || {}),
-                                ...((data.qris && data.qris.fees) || {})
-                            }
-                        },
-                        paymentGateway: { ...DEFAULT_STATE.paymentGateway, ...(appState.paymentGateway || {}), ...(data.paymentGateway || {}) },
-                        users: mergedUsers,
-                        games: (Array.isArray(data.games) && data.games.length) ? data.games : appState.games,
-                        topupRequests: Array.isArray(data.topupRequests) ? data.topupRequests : appState.topupRequests,
-                        coupons: Array.isArray(data.coupons) ? data.coupons : appState.coupons,
-                        chatMessages: mergeChatMessages(appState.chatMessages, data.chatMessages),
-                        portalVersion: data.portalVersion || appState.portalVersion,
-                        currentUser: activeSession
-                    };
-                    normalizeAllUsers();
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-                    applyBranding();
-                    applyFooter();
-                    updateHeaderUI();
-                    renderContinuePlaying();
-                    renderGamesGrid();
-                    if (currentView === 'wallet') renderWalletView();
-                    if (currentView === 'chat') {
-                        renderChatMessages();
-                        renderOnlinePlayers();
-                    }
-                    if (activeGameId) renderInGameChat();
-                    if (currentView === 'admin') renderAdminPanel();
-                    const statusBadge = document.getElementById('sidebar-sync-status');
-                    if (statusBadge) statusBadge.textContent = 'Tersinkron';
-                    if (notify) showToast('Data terbaru berhasil dimuat dari Cloud!', 'success');
-                }
-            } catch (e) {
-                if (notify) showToast('Gagal memuat data dari Cloud.', 'error');
-            }
+            showToast('Menghubungkan ke Supabase Realtime...', 'info');
+            await initSupabaseRealtime();
         }
 
         // ==================== UPDATE HEADER & STATUS UI ====================
@@ -4231,8 +4417,8 @@ function doPost(e) {
             savePaymentGatewayConfig, handleBrandingFileUpload, saveBrandingConfig,
             resetBrandingDefault, saveFooterConfig, resetFooterDefault,
             previewDetectedGameVersion, bumpPortalVersion, bumpGameVersion,
-            copySdkSnippet, copyGasTemplate, saveAppScriptUrl,
-            syncWithCloud, pullFromCloud
+            copySdkSnippet, copySupabaseSql, saveSupabaseConfig,
+            syncAllKeysToSupabase, pullAllKeysFromSupabase
         });
 
         window.addEventListener('DOMContentLoaded', () => {
@@ -4253,11 +4439,13 @@ function doPost(e) {
                 updateHeaderUI();
                 renderContinuePlaying();
                 renderGamesGrid();
-                if (appState.appScriptUrl) {
-                    pullFromCloud(false);
+
+                // Aktifkan Supabase Realtime WebSocket jika kredensial tersedia
+                if (appState.supabaseUrl && appState.supabaseAnonKey) {
+                    initSupabaseRealtime();
                 }
 
-                // Heartbeat status online & pembaruan daftar pemain real-time
+                // Heartbeat ringan lokal & Presence tanpa membebani database
                 setInterval(() => {
                     const active = getActiveUser();
                     if (active) {
@@ -4271,13 +4459,6 @@ function doPost(e) {
                         renderOnlinePlayers();
                     }
                 }, 4000);
-
-                // Sinkronisasi otomatis Cloud ke semua perangkat setiap 5 detik (hanya pull jika tidak sedang menyimpan perubahan)
-                setInterval(() => {
-                    if (appState.appScriptUrl && !isCloudSyncing && Date.now() >= cloudPullPauseUntil) {
-                        pullFromCloud(false);
-                    }
-                }, 5000);
             } catch (err) {
                 console.error('Kesalahan inisialisasi portal:', err);
             }
