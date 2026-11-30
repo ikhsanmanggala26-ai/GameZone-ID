@@ -4,7 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GameZone ID - Portal Game, Dompet Digital & Komunitas</title>
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="GameZone ID">
     <link id="dynamic-favicon" rel="icon" type="image/png" href="https://placehold.co/64x64/4f46e5/ffffff?text=GZ">
+    <link id="dynamic-apple-icon" rel="apple-touch-icon" href="https://placehold.co/192x192/4f46e5/ffffff?text=GZ">
+    <link id="dynamic-manifest" rel="manifest" href="">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -111,12 +118,12 @@
                     <button type="button" id="sidebar-admin-btn" onclick="navigateTo('admin')" data-nav="admin" class="nav-item hidden w-full flex items-center gap-3.5 px-3 py-2.5 rounded-2xl text-sm font-bold text-rose-600 dark:text-rose-400 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 transition-all mt-2">
                         <i class="fa-solid fa-shield-halved w-5 text-center text-base shrink-0"></i>
                         <span class="sidebar-label">Panel Admin</span>
-                    </button>
-                </nav>
-            </div>
-
-            <!-- Footer Sidebar: Mode Tema, Supabase Realtime & Versi Portal -->
+            <!-- Footer Sidebar: Mode Tema, Install App, Supabase Realtime & Versi Portal -->
             <div class="p-3.5 border-t border-slate-200/80 dark:border-slate-800 space-y-2">
+                <button type="button" id="sidebar-install-btn" onclick="handleInstallAppClick()" class="w-full flex items-center gap-3.5 px-3 py-2.5 rounded-2xl text-sm font-extrabold bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white shadow-md shadow-indigo-500/20 transition-all">
+                    <i class="fa-solid fa-download w-5 text-center shrink-0"></i>
+                    <span class="sidebar-label">Install Aplikasi</span>
+                </button>
                 <button type="button" onclick="toggleThemeMode()" class="w-full flex items-center gap-3.5 px-3 py-2.5 rounded-2xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
                     <i id="theme-toggle-icon" class="fa-solid fa-sun w-5 text-center text-amber-400 shrink-0"></i>
                     <span id="theme-toggle-label" class="sidebar-label">Mode Terang</span>
@@ -189,151 +196,8 @@
                                 <button type="button" onclick="navigateTo('wallet')" class="px-5 py-2.5 rounded-2xl bg-indigo-950/40 hover:bg-indigo-950/60 border border-white/25 text-white font-bold text-sm transition-all">
                                     <i class="fa-solid fa-qrcode mr-1.5"></i>Isi Saldo QRIS
                                 </button>
-                            </div>
-                        </div>
-                        <i class="fa-solid fa-gamepad absolute -right-6 -bottom-8 text-[180px] text-white/10 rotate-12 pointer-events-none"></i>
-                    </div>
-
-                    <!-- Bagian Lanjutkan Permainan (Cloud Save & Resume) -->
-                    <div id="continue-playing-section" class="hidden space-y-3">
-                        <div class="flex items-center justify-between">
-                            <h2 class="text-base sm:text-lg font-extrabold flex items-center gap-2">
-                                <i class="fa-solid fa-clock-rotate-left text-indigo-500"></i> Lanjutkan Permainan (Cloud Save)
-                            </h2>
-                            <span class="text-xs text-slate-400">Progres tersimpan otomatis di akun Anda</span>
-                        </div>
-                        <div id="continue-playing-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-                    </div>
-
-                    <!-- Filter Kategori & Preset -->
-                    <div class="flex flex-wrap items-center justify-between gap-3">
-                        <div id="category-pills" class="flex items-center gap-2 overflow-x-auto pb-1">
-                            <button type="button" onclick="filterCategory('Semua')" data-cat="Semua" class="cat-pill px-4 py-2 rounded-2xl text-xs font-bold bg-indigo-600 text-white shadow-sm shrink-0">Semua Game</button>
-                            <button type="button" onclick="openCatalogPreset('popular')" data-cat="popular" class="cat-pill px-4 py-2 rounded-2xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-indigo-500 shrink-0">🔥 Populer</button>
-                            <button type="button" onclick="openCatalogPreset('new')" data-cat="new" class="cat-pill px-4 py-2 rounded-2xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-indigo-500 shrink-0">✨ Baru</button>
-                            <button type="button" onclick="filterCategory('Aksi')" data-cat="Aksi" class="cat-pill px-4 py-2 rounded-2xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-indigo-500 shrink-0">Aksi</button>
-                            <button type="button" onclick="filterCategory('Arcade')" data-cat="Arcade" class="cat-pill px-4 py-2 rounded-2xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-indigo-500 shrink-0">Arcade</button>
-                            <button type="button" onclick="filterCategory('Puzzle')" data-cat="Puzzle" class="cat-pill px-4 py-2 rounded-2xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-indigo-500 shrink-0">Puzzle</button>
-                            <button type="button" onclick="filterCategory('Strategi')" data-cat="Strategi" class="cat-pill px-4 py-2 rounded-2xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-indigo-500 shrink-0">Strategi</button>
-                        </div>
-                        <span id="catalog-count-label" class="text-xs font-semibold text-slate-400">Menampilkan semua game</span>
-                    </div>
-
-                    <!-- Grid Kartu Game -->
-                    <div id="games-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
-                </section>
-
-                <!-- ==================== VIEW 2: PAPAN PERINGKAT ==================== -->
-                <section id="view-leaderboard" class="hidden space-y-6">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div>
-                            <h2 class="text-2xl font-black flex items-center gap-2.5">
-                                <i class="fa-solid fa-trophy text-amber-500"></i> Papan Peringkat & Statistik
-                            </h2>
-                            <p class="text-sm text-slate-500 dark:text-slate-400">Pemain paling aktif dan game paling banyak dimainkan di GameZone ID.</p>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 space-y-4 shadow-sm">
-                            <h3 class="font-extrabold text-base flex items-center gap-2">
-                                <i class="fa-solid fa-crown text-amber-500"></i> Top Pemain Paling Aktif
-                            </h3>
-                            <div id="leaderboard-players-list" class="space-y-3"></div>
-                        </div>
-
-                        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 space-y-4 shadow-sm">
-                            <h3 class="font-extrabold text-base flex items-center gap-2">
-                                <i class="fa-solid fa-fire text-orange-500"></i> Game Paling Banyak Dimainkan
-                            </h3>
-                            <div id="leaderboard-games-list" class="space-y-3"></div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- ==================== VIEW 3: DOMPET, PROFIL & PRESTASI ==================== -->
-                <section id="view-wallet" class="hidden space-y-6">
-                    <div id="wallet-guest-banner" class="hidden bg-amber-500/10 border border-amber-500/30 rounded-3xl p-6 text-center space-y-3">
-                        <i class="fa-solid fa-user-lock text-3xl text-amber-500"></i>
-                        <h3 class="text-lg font-extrabold">Anda Belum Masuk ke Akun</h3>
-                        <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">Silakan masuk atau daftar akun gratis untuk menggunakan Dompet Digital, menyimpan item permanen, dan mencatat prestasi bermain.</p>
-                        <button type="button" onclick="openAuthModal('login')" class="px-6 py-2.5 rounded-2xl bg-indigo-600 text-white font-bold text-sm hover:bg-indigo-500">Masuk / Daftar Sekarang</button>
-                    </div>
-
-                    <div id="wallet-user-content" class="space-y-6">
-                        <!-- Kartu Saldo & Profil -->
-                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                            <div class="lg:col-span-2 rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-purple-950 text-white p-6 sm:p-8 border border-indigo-500/30 shadow-xl flex flex-col justify-between gap-6">
-                                <div class="flex items-start justify-between gap-4">
-                                    <div class="flex items-center gap-4 min-w-0">
-                                        <div id="wallet-profile-avatar" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-indigo-600 border-2 border-white/20 flex items-center justify-center text-xl font-black uppercase overflow-hidden shrink-0 shadow-lg">
-                                            P
-                                        </div>
-                                        <div class="min-w-0">
-                                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-300">Saldo Dompet GameZone ID</span>
-                                            <div id="wallet-main-balance" class="text-2xl sm:text-4xl font-black mt-0.5 truncate">Rp 0</div>
-                                            <p id="wallet-user-info" class="text-xs text-slate-300 mt-1 truncate">Pemain: -</p>
-                                            <div id="wallet-profile-badges" class="flex flex-wrap gap-1.5 mt-2"></div>
-                                        </div>
-                                    </div>
-                                    <button type="button" onclick="openEditProfileModal()" class="px-4 py-2 rounded-2xl bg-white/10 hover:bg-white/20 text-xs font-bold border border-white/15 transition-all shrink-0">
-                                        <i class="fa-solid fa-user-pen mr-1.5"></i>Edit Profil & Foto
-                                    </button>
-                                </div>
-
-                                <!-- Pilihan Nominal Top Up Cepat -->
-                                <div class="space-y-3">
-                                    <div class="text-xs font-bold text-indigo-200">Top Up Saldo Instan (QRIS Bank / ShopeePay / DANA):</div>
-                                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                                        <button type="button" onclick="openTopupCheckout(10000)" class="py-2.5 px-3 rounded-2xl bg-white/10 hover:bg-indigo-600 border border-white/15 font-extrabold text-xs transition-all">+ Rp 10.000</button>
-                                        <button type="button" onclick="openTopupCheckout(25000)" class="py-2.5 px-3 rounded-2xl bg-white/10 hover:bg-indigo-600 border border-white/15 font-extrabold text-xs transition-all">+ Rp 25.000</button>
-                                        <button type="button" onclick="openTopupCheckout(50000)" class="py-2.5 px-3 rounded-2xl bg-white/10 hover:bg-indigo-600 border border-white/15 font-extrabold text-xs transition-all">+ Rp 50.000</button>
-                                        <button type="button" onclick="openTopupCheckout(100000)" class="py-2.5 px-3 rounded-2xl bg-white/10 hover:bg-indigo-600 border border-white/15 font-extrabold text-xs transition-all">+ Rp 100.000</button>
-                                    </div>
-                                </div>
-
-                                <!-- Kotak Redeem Kupon Saldo Gratis Langsung -->
-                                <div class="pt-3 border-t border-white/15 space-y-2.5">
-                                    <div class="flex items-center justify-between text-xs">
-                                        <span class="font-extrabold text-amber-300"><i class="fa-solid fa-ticket mr-1.5"></i>Redeem Kode Kupon (1x Klaim per Kode Kupon)</span>
-                                        <span id="wallet-claimed-coupon-badge" class="hidden text-[11px] font-bold text-emerald-300"></span>
-                                    </div>
-                                    <form onsubmit="redeemDirectCoupon(event)" autocomplete="off" class="flex gap-2">
-                                        <input id="wallet-direct-coupon-input" name="portal_coupon_redeem" type="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" placeholder="Masukkan kode kupon (misal: SALDO5000)" class="flex-1 px-3.5 py-2.5 rounded-2xl bg-white/10 border border-white/20 text-white placeholder-indigo-200/70 text-xs font-black uppercase tracking-wider outline-none focus:border-amber-400">
-                                        <button type="submit" id="wallet-direct-coupon-btn" class="px-4 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs shrink-0 transition-all">
-                                            Redeem
-                                        </button>
-                                    </form>
-                                    <!-- Etalase Kupon Aktif yang Dipublish Admin -->
-                                    <div id="wallet-available-coupons-box" class="space-y-1.5 pt-1"></div>
-                                </div>
-                            </div>
-
-                            <!-- Statistik Akun -->
-                            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 flex flex-col justify-between gap-4 shadow-sm">
-                                <h3 class="font-extrabold text-base flex items-center gap-2">
-                                    <i class="fa-solid fa-chart-line text-indigo-500"></i> Ringkasan Pemain
-                                </h3>
-                                <div class="grid grid-cols-2 gap-3">
-                                    <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/70">
-                                        <div class="text-[11px] text-slate-400 font-semibold">Poin Peringkat</div>
-                                        <div id="wallet-stat-points" class="text-xl font-black text-indigo-500 mt-0.5">0</div>
-                                    </div>
-                                    <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/70">
-                                        <div class="text-[11px] text-slate-400 font-semibold">Item Dimiliki</div>
-                                        <div id="wallet-stat-items" class="text-xl font-black text-emerald-500 mt-0.5">0</div>
-                                    </div>
-                                    <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/70">
-                                        <div class="text-[11px] text-slate-400 font-semibold">Prestasi</div>
-                                        <div id="wallet-stat-achievements" class="text-xl font-black text-amber-500 mt-0.5">0</div>
-                                    </div>
-                                    <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/70">
-                                        <div class="text-[11px] text-slate-400 font-semibold">Cloud Save</div>
-                                        <div id="wallet-stat-saves" class="text-xl font-black text-purple-500 mt-0.5">0</div>
-                                    </div>
-                                </div>
-                                <button type="button" onclick="syncAllKeysToSupabase(true)" class="w-full py-2.5 rounded-2xl bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 font-bold text-xs transition-all">
-                                    <i class="fa-solid fa-bolt mr-1.5"></i>Sinkronkan Data ke Supabase
+                                <button type="button" id="hero-install-btn" onclick="handleInstallAppClick()" class="px-5 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition-all shadow-lg">
+                                    <i class="fa-solid fa-mobile-screen-button mr-1.5"></i>Install di HP / PC
                                 </button>
                             </div>
                         </div>
@@ -1229,6 +1093,50 @@
         </div>
     </div>
 
+    <!-- ==================== MODAL INSTALL APLIKASI (HP / TAB / LAPTOP) ==================== -->
+    <div id="install-app-modal" class="fixed inset-0 z-[105] bg-slate-950/75 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl my-auto">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-lg shadow-md">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-black leading-tight">Install Aplikasi Portal</h3>
+                        <p class="text-[11px] text-slate-400">Akses layar penuh tanpa browser bar</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeInstallAppModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-400"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div id="install-native-prompt-box" class="hidden p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 space-y-2.5 text-center">
+                <p class="text-xs font-bold text-emerald-600 dark:text-emerald-300">Perangkat Anda mendukung instalasi otomatis 1-klik!</p>
+                <button type="button" onclick="triggerNativeInstallPrompt()" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg">
+                    <i class="fa-solid fa-download mr-1.5"></i>Install Sekarang ke Layar Utama
+                </button>
+            </div>
+
+            <div class="space-y-2.5 text-xs">
+                <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/80 space-y-1">
+                    <div class="font-extrabold text-emerald-500 flex items-center gap-1.5"><i class="fa-brands fa-android text-sm"></i> HP & Tablet Android (Chrome)</div>
+                    <p class="text-slate-600 dark:text-slate-300">Ketuk ikon <b>titik tiga (⋮)</b> di pojok kanan atas browser → pilih <b>Tambahkan ke Layar Utama / Install Aplikasi</b>.</p>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/80 space-y-1">
+                    <div class="font-extrabold text-sky-500 flex items-center gap-1.5"><i class="fa-brands fa-apple text-sm"></i> iPhone & iPad (Safari)</div>
+                    <p class="text-slate-600 dark:text-slate-300">Ketuk ikon <b>Bagikan (Share <i class="fa-solid fa-arrow-up-from-bracket"></i>)</b> di bagian bawah Safari → geser ke bawah lalu pilih <b>Tambah ke Layar Utama (Add to Home Screen)</b>.</p>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/80 space-y-1">
+                    <div class="font-extrabold text-indigo-500 flex items-center gap-1.5"><i class="fa-solid fa-laptop text-sm"></i> Komputer & Laptop (Chrome / Edge)</div>
+                    <p class="text-slate-600 dark:text-slate-300">Klik ikon <b>Install (<i class="fa-solid fa-desktop"></i>)</b> di sisi kanan bilah alamat URL atas, atau buka menu browser → <b>Simpan dan Bagikan → Install Halaman sebagai Aplikasi</b>.</p>
+                </div>
+            </div>
+
+            <button type="button" onclick="closeInstallAppModal()" class="w-full py-2.5 rounded-2xl bg-slate-200 dark:bg-slate-800 font-bold text-xs">Tutup Panduan</button>
+        </div>
+    </div>
+
     <!-- ==================== JAVASCRIPT UTAMA PORTAL ==================== -->
     <script>
         const STORAGE_KEY = 'gamezone_id_state_v5_supabase';
@@ -1420,6 +1328,8 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
         let editingShopGameId = null;
         let pendingOtpData = null;
         let detectedItemsBuffer = [];
+        let deferredInstallPrompt = null;
+        let currentManifestBlobUrl = null;
 
         // Variabel Supabase Realtime & Presence
         let supabaseClient = null;
@@ -1910,8 +1820,104 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
             }
 
             const faviconEl = document.getElementById('dynamic-favicon');
+            const defaultIcon = 'https://placehold.co/192x192/4f46e5/ffffff?text=GZ';
+            const resolvedIcon = b.faviconUrl || b.logoUrl || defaultIcon;
             if (faviconEl) {
-                faviconEl.href = b.faviconUrl || b.logoUrl || 'https://placehold.co/64x64/4f46e5/ffffff?text=GZ';
+                faviconEl.href = resolvedIcon;
+            }
+            const appleIconEl = document.getElementById('dynamic-apple-icon');
+            if (appleIconEl) {
+                appleIconEl.href = resolvedIcon;
+            }
+            const appleTitleMeta = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+            if (appleTitleMeta) {
+                appleTitleMeta.setAttribute('content', siteName);
+            }
+            updateDynamicWebManifest(siteName, tagline, resolvedIcon);
+        }
+
+        function updateDynamicWebManifest(siteName, tagline, iconSrc) {
+            try {
+                const manifestObj = {
+                    id: '/',
+                    name: `${siteName} - ${tagline}`,
+                    short_name: siteName,
+                    description: 'Portal game HTML5 instan dengan Dompet Digital, Cloud Save otomatis, dan komunitas pemain.',
+                    start_url: window.location.origin + window.location.pathname,
+                    scope: window.location.origin + '/',
+                    display: 'standalone',
+                    orientation: 'any',
+                    background_color: '#020617',
+                    theme_color: '#4f46e5',
+                    icons: [
+                        {
+                            src: iconSrc,
+                            sizes: '192x192',
+                            type: 'image/png',
+                            purpose: 'any maskable'
+                        },
+                        {
+                            src: iconSrc,
+                            sizes: '512x512',
+                            type: 'image/png',
+                            purpose: 'any maskable'
+                        }
+                    ]
+                };
+                if (currentManifestBlobUrl) {
+                    URL.revokeObjectURL(currentManifestBlobUrl);
+                }
+                const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                currentManifestBlobUrl = URL.createObjectURL(blob);
+                const manifestLink = document.getElementById('dynamic-manifest');
+                if (manifestLink) {
+                    manifestLink.href = currentManifestBlobUrl;
+                }
+            } catch (e) {}
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            const nativeBox = document.getElementById('install-native-prompt-box');
+            if (nativeBox) nativeBox.classList.remove('hidden');
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            closeInstallAppModal();
+            showToast('🎉 Aplikasi portal berhasil diinstal di perangkat Anda!', 'success');
+        });
+
+        function handleInstallAppClick() {
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+            if (isStandalone) {
+                showToast('Aplikasi sudah berjalan dalam mode terinstal (Standalone)!', 'info');
+                return;
+            }
+            const nativeBox = document.getElementById('install-native-prompt-box');
+            if (nativeBox) {
+                nativeBox.classList.toggle('hidden', !deferredInstallPrompt);
+            }
+            document.getElementById('install-app-modal').classList.remove('hidden');
+            document.getElementById('install-app-modal').classList.add('flex');
+        }
+
+        function closeInstallAppModal() {
+            document.getElementById('install-app-modal').classList.add('hidden');
+            document.getElementById('install-app-modal').classList.remove('flex');
+        }
+
+        async function triggerNativeInstallPrompt() {
+            if (!deferredInstallPrompt) {
+                showToast('Gunakan menu browser Anda (Add to Home Screen / Install App).', 'info');
+                return;
+            }
+            deferredInstallPrompt.prompt();
+            const { outcome } = await deferredInstallPrompt.userChoice;
+            if (outcome === 'accepted') {
+                deferredInstallPrompt = null;
+                closeInstallAppModal();
             }
         }
 
@@ -4428,7 +4434,8 @@ END $$;`;
             resetBrandingDefault, saveFooterConfig, resetFooterDefault,
             previewDetectedGameVersion, bumpPortalVersion, bumpGameVersion,
             copySdkSnippet, copySupabaseSql, saveSupabaseConfig,
-            syncAllKeysToSupabase, pullAllKeysFromSupabase
+            syncAllKeysToSupabase, pullAllKeysFromSupabase,
+            handleInstallAppClick, closeInstallAppModal, triggerNativeInstallPrompt
         });
 
         window.addEventListener('DOMContentLoaded', () => {
