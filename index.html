@@ -205,28 +205,31 @@
                 <!-- ==================== VIEW 1: KATALOG GAME ==================== -->
                 <section id="view-catalog" class="space-y-6">
                     <!-- Hero Banner -->
-                    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-600 via-purple-600 to-fuchsia-600 p-6 sm:p-8 text-white shadow-xl shadow-indigo-500/20">
+                    <div id="hero-banner-card" class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-600 via-purple-600 to-fuchsia-600 p-6 sm:p-8 text-white shadow-xl shadow-indigo-500/20 transition-all">
                         <div class="relative z-10 max-w-2xl space-y-3">
                             <div class="flex flex-wrap items-center gap-2">
-                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-xs font-bold">
-                                    <i class="fa-solid fa-bolt text-amber-300"></i> Main Langsung Tanpa Install & Sinkron Real-Time
+                                <span id="hero-badge-text" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-xs font-bold">
+                                    <i class="fa-solid fa-bolt text-amber-300"></i> 100% Gratis Dimainkan • Sinkron Real-Time
                                 </span>
                                 <span id="hero-portal-version" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-950/35 border border-white/20 text-[11px] font-extrabold">
                                     GZI Versi 1.0.0
                                 </span>
                             </div>
-                            <h1 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
-                                Jelajahi Dunia Game HTML5 & Top Up Instan dalam Satu Portal!
+                            <h1 id="hero-title-text" class="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
+                                Jelajahi Dunia Game HTML5 Gratis & Dukungan Kreator dalam Satu Portal!
                             </h1>
-                            <p class="text-sm sm:text-base text-indigo-100">
-                                Simpan progres otomatis, kumpulkan prestasi bermain, dan gunakan saldo Dompet GameZone ID untuk membeli item eksklusif di dalam game.
+                            <p id="hero-subtitle-text" class="text-sm sm:text-base text-indigo-100">
+                                Mainkan semua game gratis tanpa batas, simpan progres otomatis, dan dukung kreator lewat Donasi atau Top Up item eksklusif.
                             </p>
                             <div class="pt-2 flex flex-wrap gap-3">
                                 <button type="button" onclick="openCatalogPreset('popular')" class="px-5 py-2.5 rounded-2xl bg-white text-indigo-700 font-extrabold text-sm hover:bg-indigo-50 transition-all shadow-lg">
-                                    <i class="fa-solid fa-fire mr-1.5 text-orange-500"></i>Game Populer
+                                    <i class="fa-solid fa-fire mr-1.5 text-orange-500"></i><span id="hero-cta-primary-text">Game Populer</span>
+                                </button>
+                                <button type="button" id="hero-donation-btn" onclick="openDonationModal()" class="px-5 py-2.5 rounded-2xl bg-rose-500 hover:bg-rose-400 text-white font-extrabold text-sm transition-all shadow-lg shadow-rose-600/30">
+                                    <i class="fa-solid fa-heart mr-1.5"></i><span id="hero-donation-btn-text">Dukung / Donasi</span>
                                 </button>
                                 <button type="button" onclick="navigateTo('wallet')" class="px-5 py-2.5 rounded-2xl bg-indigo-950/40 hover:bg-indigo-950/60 border border-white/25 text-white font-bold text-sm transition-all">
-                                    <i class="fa-solid fa-qrcode mr-1.5"></i>Isi Saldo Dompet
+                                    <i class="fa-solid fa-qrcode mr-1.5"></i><span id="hero-cta-secondary-text">Isi Saldo Dompet</span>
                                 </button>
                                 <button type="button" id="hero-install-btn" onclick="handleInstallAppClick()" class="px-5 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition-all shadow-lg">
                                     <i class="fa-solid fa-mobile-screen-button mr-1.5"></i>Install di HP / PC
@@ -486,7 +489,8 @@
                             <h2 class="text-2xl font-black">Panel Admin GameZone ID</h2>
                         </div>
                         <div class="flex flex-wrap gap-2">
-                            <button type="button" onclick="switchAdminTab('games')" id="admin-tab-btn-games" class="admin-tab-btn px-4 py-2 rounded-2xl text-xs font-extrabold bg-indigo-600 text-white">🎮 Kelola Game & Toko</button>
+                            <button type="button" onclick="switchAdminTab('liveeditor')" id="admin-tab-btn-liveeditor" class="admin-tab-btn px-4 py-2 rounded-2xl text-xs font-extrabold bg-gradient-to-r from-indigo-600 to-fuchsia-600 text-white shadow-sm">✨ Live Editor</button>
+                            <button type="button" onclick="switchAdminTab('games')" id="admin-tab-btn-games" class="admin-tab-btn px-4 py-2 rounded-2xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">🎮 Kelola Game & Toko</button>
                             <button type="button" onclick="switchAdminTab('users')" id="admin-tab-btn-users" class="admin-tab-btn px-4 py-2 rounded-2xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">👥 Kelola Pengguna</button>
                             <button type="button" onclick="switchAdminTab('topup')" id="admin-tab-btn-topup" class="admin-tab-btn px-4 py-2 rounded-2xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">💳 Top Up & QRIS</button>
                             <button type="button" onclick="switchAdminTab('coupons')" id="admin-tab-btn-coupons" class="admin-tab-btn px-4 py-2 rounded-2xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">🎟️ Kelola Kupon</button>
@@ -498,114 +502,223 @@
                         </div>
                     </div>
 
-                    <!-- TAB ADMIN 1: KELOLA GAME, CEK URL/HTML, THUMBNAIL & PEMBACA TOKO -->
-                    <div id="admin-panel-games" class="space-y-6">
-                        <div id="admin-game-form-card" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 space-y-4 transition-all">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <h3 id="admin-game-form-title" class="font-extrabold text-base flex items-center gap-2">
-                                    <i class="fa-solid fa-plus-circle text-indigo-500"></i> Publikasikan Game Baru (Langsung Tayang Real-Time Tanpa Refresh)
-                                </h3>
-                                <button type="button" id="admin-game-cancel-edit-btn" onclick="resetAdminGameForm()" class="hidden px-3.5 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-500 text-xs font-extrabold">
-                                    <i class="fa-solid fa-xmark mr-1"></i>Batal Edit Game
-                                </button>
-                            </div>
-                            <form id="admin-game-main-form" onsubmit="adminSaveGameForm(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <input type="hidden" id="admin-game-edit-id">
-                                <input id="admin-game-title" type="text" required placeholder="Judul Game (misal: Cyber Racer 3D)" class="px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm outline-none">
-                                <select id="admin-game-category" class="px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm outline-none">
-                                    <option value="Aksi">Kategori: Aksi</option>
-                                    <option value="Arcade">Kategori: Arcade</option>
-                                    <option value="Puzzle">Kategori: Puzzle</option>
-                                    <option value="Strategi">Kategori: Strategi</option>
-                                </select>
-                                <select id="admin-game-type" onchange="toggleAdminSourceField(this.value)" class="px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm outline-none">
-                                    <option value="url">Tipe Sumber: URL Game (HTTPS / iFrame)</option>
-                                    <option value="html">Tipe Sumber: Kode HTML Lengkap</option>
-                                </select>
-                                <input id="admin-game-version" type="text" oninput="previewDetectedGameVersion()" placeholder="Versi Game (Kosongkan = Deteksi Otomatis)" class="px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm font-bold outline-none">
+                    <!-- TAB ADMIN 0: LIVE EDITOR VISUAL & MONETISASI HIBRIDA (REAL-TIME) -->
+                    <div id="admin-panel-liveeditor" class="space-y-6">
+                        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+                            <!-- Kolom Kiri: Form Live Editor -->
+                            <div class="xl:col-span-7 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 space-y-5">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div>
+                                        <h3 class="font-extrabold text-base flex items-center gap-2">
+                                            <i class="fa-solid fa-wand-magic-sparkles text-fuchsia-500"></i> Live Editor Beranda, Donasi & Identitas
+                                        </h3>
+                                        <p class="text-xs text-slate-400 mt-0.5">Ketik perubahan di bawah — pratinjau langsung berubah seketika sebelum dipublikasikan ke semua pemain!</p>
+                                    </div>
+                                    <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-500 text-[11px] font-extrabold animate-pulse">● Live Preview Aktif</span>
+                                </div>
 
-                                <!-- Thumbnail Upload & Preview -->
-                                <div class="md:col-span-2 p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/80 flex flex-col sm:flex-row items-center gap-3.5">
-                                    <img id="admin-add-thumb-preview" src="https://placehold.co/320x180/1e293b/818cf8?text=Preview+Thumbnail" alt="Preview Thumbnail" class="w-full sm:w-36 h-20 rounded-xl object-cover bg-slate-900 border border-slate-300 dark:border-slate-700 shrink-0">
-                                    <div class="flex-1 w-full space-y-2">
-                                        <div class="flex flex-wrap items-center gap-2">
+                                <!-- Bagian 1: Live Editor Hero Banner -->
+                                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 space-y-3 border border-slate-200/60 dark:border-slate-700/60">
+                                    <div class="text-xs font-extrabold text-indigo-500 flex items-center justify-between">
+                                        <span><i class="fa-solid fa-panorama mr-1.5"></i>1. Editor Hero Banner Utama</span>
+                                        <select id="live-hero-gradient" onchange="previewLiveEditorChanges()" class="px-2.5 py-1 rounded-xl bg-white dark:bg-slate-900 text-[11px] font-bold outline-none">
+                                            <option value="from-indigo-600 via-purple-600 to-fuchsia-600">Tema: Indigo Ungu (Default)</option>
+                                            <option value="from-emerald-600 via-teal-600 to-cyan-600">Tema: Emerald Cyber</option>
+                                            <option value="from-rose-600 via-pink-600 to-amber-500">Tema: Sunset Gamer</option>
+                                            <option value="from-slate-900 via-indigo-900 to-slate-800">Tema: Dark Midnight</option>
+                                        </select>
+                                    </div>
+                                    <input id="live-hero-badge" type="text" oninput="previewLiveEditorChanges()" placeholder="Teks Badge Atas" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 text-xs font-bold outline-none">
+                                    <input id="live-hero-title" type="text" oninput="previewLiveEditorChanges()" placeholder="Judul Utama Hero Banner" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 text-sm font-extrabold outline-none">
+                                    <textarea id="live-hero-subtitle" rows="2" oninput="previewLiveEditorChanges()" placeholder="Subjudul / Deskripsi Hero Banner" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 text-xs outline-none"></textarea>
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                        <input id="live-hero-cta1" type="text" oninput="previewLiveEditorChanges()" placeholder="Tombol 1 (Game Populer)" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 text-xs font-bold outline-none">
+                                        <input id="live-hero-donate-label" type="text" oninput="previewLiveEditorChanges()" placeholder="Tombol Donasi" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 text-xs font-bold outline-none">
+                                        <input id="live-hero-cta2" type="text" oninput="previewLiveEditorChanges()" placeholder="Tombol 2 (Isi Saldo)" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 text-xs font-bold outline-none">
+                                    </div>
+                                </div>
+
+                                <!-- Bagian 2: Pengaturan Tombol Donasi / Supporter -->
+                                <div class="p-4 rounded-2xl bg-rose-500/5 border border-rose-500/20 space-y-3">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-xs font-extrabold text-rose-500"><i class="fa-solid fa-heart mr-1.5"></i>2. Monetisasi Hibrida: Pengaturan Donasi & Supporter</span>
+                                        <label class="flex items-center gap-2 text-xs font-bold cursor-pointer">
+                                            <input id="live-donation-enabled" type="checkbox" onchange="previewLiveEditorChanges()" checked class="w-4 h-4 rounded text-rose-600">
+                                            Aktifkan Tombol Donasi
+                                        </label>
+                                    </div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                        <input id="live-donation-title" type="text" oninput="previewLiveEditorChanges()" placeholder="Judul Modal Donasi" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 text-xs font-bold outline-none">
+                                        <input id="live-donation-qris" type="text" oninput="previewLiveEditorChanges()" placeholder="URL Gambar QRIS Donasi (opsional)" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 text-xs outline-none">
+                                        <input id="live-donation-saweria" type="url" oninput="previewLiveEditorChanges()" placeholder="Link Saweria (misal: https://saweria.co/...)" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 text-xs outline-none">
+                                        <input id="live-donation-trakteer" type="url" oninput="previewLiveEditorChanges()" placeholder="Link Trakteer (misal: https://trakteer.id/...)" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 text-xs outline-none">
+                                    </div>
+                                    <textarea id="live-donation-desc" rows="2" oninput="previewLiveEditorChanges()" placeholder="Pesan ajakan donasi untuk pemain..." class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 text-xs outline-none"></textarea>
+                                </div>
+
+                                <!-- Bagian 3: Live Quick Edit Nama Portal & Footer -->
+                                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 space-y-2.5 border border-slate-200/60 dark:border-slate-700/60">
+                                    <div class="text-xs font-extrabold text-emerald-500"><i class="fa-solid fa-bolt mr-1.5"></i>3. Quick Edit Nama Portal & Teks Footer</div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                        <input id="live-site-name" type="text" oninput="previewLiveEditorChanges()" placeholder="Nama Portal" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 text-xs font-bold outline-none">
+                                        <input id="live-footer-copy" type="text" oninput="previewLiveEditorChanges()" placeholder="Teks Copyright Footer" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 text-xs outline-none">
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-wrap gap-2.5 pt-1">
+                                    <button type="button" onclick="saveLiveEditorChanges()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-fuchsia-600 hover:opacity-95 text-white font-extrabold text-sm shadow-lg shadow-indigo-500/25">
+                                        <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i>Simpan & Publikasikan Live ke Semua Pemain
+                                    </button>
+                                    <button type="button" onclick="resetLiveEditorForm()" class="px-4 py-3 rounded-2xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">
+                                        Batal / Muat Ulang
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Kolom Kanan: Pratinjau Langsung (Live Canvas Preview) -->
+                            <div class="xl:col-span-5 space-y-4">
+                                <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-5 space-y-4 sticky top-20">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-500"><i class="fa-solid fa-eye mr-1.5"></i>Pratinjau Langsung (Real-Time)</span>
+                                        <button type="button" onclick="openDonationModal()" class="text-[11px] font-bold text-rose-500 hover:underline">Tes Modal Donasi →</button>
+                                    </div>
+
+                                    <!-- Mini Preview Hero Banner -->
+                                    <div id="live-preview-hero-box" class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-fuchsia-600 p-5 text-white shadow-lg space-y-2.5">
+                                        <span id="live-preview-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/15 text-[10px] font-bold">100% Gratis Dimainkan</span>
+                                        <h4 id="live-preview-title" class="text-lg font-black leading-snug">Judul Hero Banner</h4>
+                                        <p id="live-preview-subtitle" class="text-xs text-indigo-100 line-clamp-2">Subjudul banner...</p>
+                                        <div class="pt-1 flex flex-wrap gap-2">
+                                            <span id="live-preview-cta1" class="px-3 py-1.5 rounded-xl bg-white text-indigo-700 font-extrabold text-[11px]">Game Populer</span>
+                                            <span id="live-preview-donate" class="px-3 py-1.5 rounded-xl bg-rose-500 text-white font-extrabold text-[11px]">❤️ Dukung / Donasi</span>
+                                            <span id="live-preview-cta2" class="px-3 py-1.5 rounded-xl bg-indigo-950/50 border border-white/25 text-white font-bold text-[11px]">Isi Saldo</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Ringkasan Statistik Donasi & Supporter -->
+                                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 space-y-2">
+                                        <div class="flex items-center justify-between text-xs">
+                                            <span class="font-extrabold">Status Tombol Donasi:</span>
+                                            <span id="live-preview-donation-status" class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 text-[10px] font-black">AKTIF DI BERANDA, PLAYER & FOOTER</span>
+                                        </div>
+                                        <p id="live-preview-donation-desc" class="text-[11px] text-slate-500 dark:text-slate-400">Deskripsi donasi...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB ADMIN 1: KELOLA GAME, CEK URL/HTML, THUMBNAIL & PEMBACA TOKO -->
+                    <div id="admin-panel-games" class="hidden space-y-6">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                            <!-- Form Tambah / Edit Game -->
+                            <div id="admin-game-form-card" class="lg:col-span-6 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 space-y-4">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h3 id="admin-game-form-title" class="font-extrabold text-base flex items-center gap-2">
+                                        <i class="fa-solid fa-plus-circle text-indigo-500"></i> Publikasikan Game Baru (Langsung Tayang Real-Time Tanpa Refresh)
+                                    </h3>
+                                    <button type="button" id="admin-game-cancel-edit-btn" onclick="resetAdminGameForm()" class="hidden text-xs font-bold text-rose-500 hover:underline shrink-0">Batal Edit</button>
+                                </div>
+
+                                <form id="admin-game-main-form" onsubmit="adminSaveGameForm(event)" class="space-y-3">
+                                    <input type="hidden" id="admin-game-edit-id">
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                        <input id="admin-game-title" type="text" required placeholder="Judul Game" class="sm:col-span-2 px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm font-bold outline-none">
+                                        <select id="admin-game-category" class="px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-bold outline-none">
+                                            <option value="Aksi">Aksi</option>
+                                            <option value="Arcade">Arcade</option>
+                                            <option value="Puzzle">Puzzle</option>
+                                            <option value="Strategi">Strategi</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                        <select id="admin-game-type" onchange="toggleAdminSourceField(this.value)" class="px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-bold outline-none">
+                                            <option value="url">Sumber: URL Game / Embed iFrame</option>
+                                            <option value="html">Sumber: Kode HTML5 Lengkap</option>
+                                        </select>
+                                        <input id="admin-game-version" type="text" oninput="previewDetectedGameVersion()" placeholder="Versi (otomatis jika kosong)" class="px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-bold outline-none">
+                                    </div>
+
+                                    <input id="admin-game-url" type="text" oninput="previewDetectedGameVersion()" placeholder="Tempel URL Game (https://...) atau tag <iframe>..." class="w-full px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm outline-none">
+                                    <textarea id="admin-game-html" rows="4" oninput="previewDetectedGameVersion()" placeholder="Tempel kode lengkap <!DOCTYPE html>...</html> di sini..." class="hidden w-full px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-mono outline-none"></textarea>
+
+                                    <div id="detected-version-hint" class="text-[11px] font-semibold text-indigo-500">ℹ️ Versi game: v1.0.0</div>
+
+                                    <!-- Thumbnail Game -->
+                                    <div class="p-3 rounded-2xl bg-slate-100 dark:bg-slate-800/80 flex items-center gap-3">
+                                        <img id="admin-add-thumb-preview" src="https://placehold.co/320x180/1e293b/818cf8?text=Preview+Thumbnail" alt="Preview Thumbnail" class="w-24 h-14 rounded-xl object-cover bg-slate-900 border border-slate-300 dark:border-slate-700 shrink-0">
+                                        <div class="flex-1 space-y-1.5 min-w-0">
                                             <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold cursor-pointer">
                                                 <i class="fa-solid fa-image"></i> Upload Thumbnail
                                                 <input type="file" accept="image/*" onchange="handleGameThumbUpload(event, 'admin-game-thumb', 'admin-add-thumb-preview')" class="hidden">
                                             </label>
-                                            <span class="text-[11px] text-slate-400">atau tempel URL gambar thumbnail:</span>
+                                            <input id="admin-game-thumb" type="text" oninput="updateQrisPreview('admin-add-thumb-preview', this.value)" placeholder="Atau tempel URL Thumbnail (kosongkan untuk otomatis)" class="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 text-xs outline-none">
                                         </div>
-                                        <input id="admin-game-thumb" type="text" oninput="updateQrisPreview('admin-add-thumb-preview', this.value)" placeholder="https://contoh.com/thumbnail-game.jpg" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 text-xs outline-none">
                                     </div>
-                                </div>
 
-                                <div class="md:col-span-2">
-                                    <input id="admin-game-url" type="text" oninput="previewDetectedGameVersion()" placeholder="Masukkan URL Game HTTPS atau tempel tag <iframe src='...'></iframe>" class="w-full px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm outline-none">
-                                    <textarea id="admin-game-html" rows="5" oninput="previewDetectedGameVersion()" placeholder="Tempel kode HTML lengkap game di sini..." class="hidden w-full px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-mono outline-none"></textarea>
-                                    <div id="detected-version-hint" class="mt-1.5 text-[11px] font-bold text-indigo-500">ℹ️ Versi otomatis: v1.0.0 (terdeteksi otomatis dari URL, atribut iframe, atau kode HTML)</div>
-                                </div>
-                                <div class="md:col-span-2 flex flex-wrap items-center justify-between gap-3">
-                                    <div class="flex flex-wrap items-center gap-2">
-                                        <button type="button" onclick="scanShopItemsFromSource()" class="px-4 py-2.5 rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 font-bold text-xs hover:bg-amber-500/25">
-                                            <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>Baca Item Toko dari URL / iFrame / HTML
+                                    <div id="scanned-items-preview" class="hidden p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 text-xs text-emerald-600 dark:text-emerald-300"></div>
+
+                                    <div class="flex flex-wrap gap-2 pt-1">
+                                        <button type="button" onclick="scanShopItemsFromSource()" class="px-3.5 py-2.5 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-600 dark:text-amber-300 text-xs font-extrabold">
+                                            <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Deteksi Item Toko
                                         </button>
-                                        <button type="button" onclick="testPreviewGameSourceInForm()" class="px-4 py-2.5 rounded-2xl bg-sky-500/15 text-sky-600 dark:text-sky-400 font-bold text-xs hover:bg-sky-500/25">
-                                            <i class="fa-solid fa-up-right-from-square mr-1.5"></i>Cek / Buka Sumber Game
+                                        <button type="button" onclick="testPreviewGameSourceInForm()" class="px-3.5 py-2.5 rounded-2xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-500 text-xs font-extrabold">
+                                            <i class="fa-solid fa-up-right-from-square mr-1"></i>Tes Game
+                                        </button>
+                                        <button type="submit" id="admin-game-submit-btn" class="flex-1 py-2.5 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-sm shadow-lg shadow-indigo-500/20">
+                                            <i class="fa-solid fa-upload mr-1.5"></i>Publikasikan Game
                                         </button>
                                     </div>
-                                    <button type="submit" id="admin-game-submit-btn" class="px-6 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-sm">
-                                        <i class="fa-solid fa-upload mr-1.5"></i>Publikasikan Game
-                                    </button>
-                                </div>
-                                <div id="scanned-items-preview" class="md:col-span-2 hidden p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-xs"></div>
-                            </form>
-                        </div>
+                                </form>
+                            </div>
 
-                        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 space-y-4">
-                            <h3 class="font-extrabold text-base">Daftar Game, Edit Game/URL, Thumbnail & Toko Item</h3>
-                            <div id="admin-games-list" class="space-y-3"></div>
+                            <!-- Daftar Game Terpublikasi -->
+                            <div class="lg:col-span-6 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="font-extrabold text-base flex items-center gap-2">
+                                        <i class="fa-solid fa-gamepad text-indigo-500"></i> Daftar Game & Toko Item
+                                    </h3>
+                                    <span class="text-xs text-slate-400">Sinkron Real-Time</span>
+                                </div>
+                                <div id="admin-games-list" class="space-y-3 max-h-[540px] overflow-y-auto pr-1"></div>
+                            </div>
                         </div>
                     </div>
 
                     <!-- TAB ADMIN 2: KELOLA PENGGUNA (EDIT, BANNED & HAPUS AKUN) -->
-                    <div id="admin-panel-users" class="hidden space-y-6">
-                        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 space-y-4">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                                <div>
-                                    <h3 class="font-extrabold text-base flex items-center gap-2">
-                                        <i class="fa-solid fa-users-gear text-indigo-500"></i> Manajemen Akun Pemain & Moderasi
-                                    </h3>
-                                    <p class="text-xs text-slate-400 mt-0.5">Edit saldo, poin, role, reset password, atau blokir (banned) dan hapus akun yang melanggar aturan secara real-time.</p>
-                                </div>
-                                <span id="admin-users-count-badge" class="px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-500 text-xs font-extrabold self-start sm:self-auto">0 Akun Terdaftar</span>
+                    <div id="admin-panel-users" class="hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <h3 class="font-extrabold text-base flex items-center gap-2">
+                                    <i class="fa-solid fa-users-gear text-indigo-500"></i> Manajemen Akun Pemain & Administrator
+                                </h3>
+                                <p class="text-xs text-slate-400">Kelola saldo, poin, role, status blokir (banned), atau hapus akun pemain.</p>
                             </div>
-
-                            <div class="flex flex-col sm:flex-row gap-2.5">
-                                <div class="relative flex-1">
-                                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                                    <input id="admin-user-search-input" type="search" oninput="renderAdminUsersList()" placeholder="Cari nama, @username, atau email pemain..." class="w-full pl-9 pr-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-indigo-500">
-                                </div>
-                                <select id="admin-user-filter-status" onchange="renderAdminUsersList()" class="px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-bold outline-none">
-                                    <option value="all">Semua Status Akun</option>
-                                    <option value="active">Aktif</option>
-                                    <option value="banned">Ter-Banned</option>
-                                    <option value="admin">Administrator</option>
-                                </select>
-                            </div>
-
-                            <div id="admin-users-list" class="space-y-3 max-h-[540px] overflow-y-auto pr-1"></div>
+                            <span id="admin-users-count-badge" class="px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-500 text-xs font-extrabold self-start sm:self-auto">0 Akun Terdaftar</span>
                         </div>
+
+                        <div class="flex flex-col sm:flex-row gap-2.5">
+                            <input id="admin-user-search-input" type="search" oninput="renderAdminUsersList()" placeholder="Cari nama, username, atau email pemain..." class="flex-1 px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs outline-none">
+                            <select id="admin-user-filter-status" onchange="renderAdminUsersList()" class="px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-bold outline-none">
+                                <option value="all">Semua Status Akun</option>
+                                <option value="active">Aktif Saja</option>
+                                <option value="banned">Diblokir (Banned)</option>
+                                <option value="admin">Administrator</option>
+                            </select>
+                        </div>
+
+                        <div id="admin-users-list" class="space-y-2.5 max-h-[520px] overflow-y-auto pr-1"></div>
                     </div>
 
-                    <!-- TAB ADMIN 3: TOP UP & QRIS (DENGAN CHECKBOX AKTIF/NONAKTIF QRIS) -->
+                    <!-- TAB ADMIN 3: TOP UP & QRIS -->
                     <div id="admin-panel-topup" class="hidden space-y-6">
                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            <!-- Pengaturan QRIS, ShopeePay, DANA & Komisi -->
                             <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 space-y-4">
-                                <div class="flex items-center justify-between gap-2">
-                                    <h3 class="font-extrabold text-base flex items-center gap-2">
-                                        <i class="fa-solid fa-qrcode text-indigo-500"></i> Pengaturan QRIS Bank, ShopeePay & DANA
-                                    </h3>
-                                </div>
+                                <h3 class="font-extrabold text-base flex items-center gap-2">
+                                    <i class="fa-solid fa-qrcode text-indigo-500"></i> Pengaturan Pembayaran QRIS & Komisi
+                                </h3>
 
                                 <!-- Checkbox Utama & Per Metode untuk Mengaktifkan Fitur QRIS -->
                                 <div class="p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/25 space-y-3">
@@ -1040,6 +1153,7 @@
                                 <button type="button" onclick="navigateTo('catalog')" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:text-indigo-500">Katalog Game</button>
                                 <button type="button" onclick="navigateTo('leaderboard')" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:text-indigo-500">Papan Peringkat</button>
                                 <button type="button" onclick="navigateTo('wallet')" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:text-indigo-500">Dompet & Top Up</button>
+                                <button type="button" id="footer-donation-btn" onclick="openDonationModal()" class="px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-500 hover:bg-rose-500 hover:text-white font-extrabold transition-all"><i class="fa-solid fa-heart mr-1"></i>Dukung / Donasi</button>
                                 <button type="button" onclick="navigateTo('faq')" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:text-indigo-500">Aturan & FAQ</button>
                             </div>
                         </div>
@@ -1077,6 +1191,9 @@
             </div>
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 <span id="player-wallet-pill" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[11px] sm:text-xs font-extrabold">Rp 0</span>
+                <button type="button" id="player-donation-btn" onclick="openDonationModal()" title="Dukung Kreator / Donasi" class="px-2.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-extrabold touch-manipulation">
+                    <i class="fa-solid fa-heart sm:mr-1"></i><span class="hidden md:inline">Donasi</span>
+                </button>
                 <button type="button" onclick="reloadActiveGame()" title="Muat Ulang Game" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 text-xs touch-manipulation">
                     <i class="fa-solid fa-rotate-right"></i>
                 </button>
@@ -1482,6 +1599,50 @@
         </div>
     </div>
 
+    <!-- ==================== MODAL DONASI & SUPPORTER PORTAL ==================== -->
+    <div id="donation-modal" class="fixed inset-0 z-[115] bg-slate-950/75 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl my-auto">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-rose-500/15 text-rose-500 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <div>
+                        <h3 id="donation-modal-title" class="text-lg font-black leading-tight">Dukung Kreator GameZone ID</h3>
+                        <p class="text-[11px] text-emerald-500 font-bold">100% Gratis Bermain • Dukungan Sukarela</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeDonationModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-400"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <p id="donation-modal-desc" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                Semua game di portal ini gratis dimainkan. Donasi Anda membantu biaya server cloud, database realtime, dan rilis game baru setiap minggu!
+            </p>
+
+            <!-- Opsi 1: QRIS Donasi Langsung -->
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700 text-center space-y-2">
+                <div class="text-xs font-extrabold text-indigo-500">Scan QRIS Donasi (Semua E-Wallet & Mobile Banking)</div>
+                <img id="donation-modal-qris-img" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=GameZoneID-Donasi" alt="QRIS Donasi" class="w-40 h-40 mx-auto rounded-2xl bg-white p-2 border border-slate-200 dark:border-slate-700">
+            </div>
+
+            <!-- Opsi 2: Saweria / Trakteer -->
+            <div id="donation-external-links" class="grid grid-cols-2 gap-2.5"></div>
+
+            <!-- Opsi 3: Traktir Kreator via Saldo Dompet (Dapat Lencana Supporter + Poin) -->
+            <div class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/25 space-y-2.5">
+                <div class="flex items-center justify-between text-xs">
+                    <span class="font-extrabold text-amber-600 dark:text-amber-300"><i class="fa-solid fa-crown mr-1"></i>Traktir via Saldo Dompet</span>
+                    <span class="text-[10px] font-bold text-emerald-500">+Lencana Supporter</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                    <button type="button" onclick="donateFromWalletBalance(5000)" class="py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs">Rp 5.000</button>
+                    <button type="button" onclick="donateFromWalletBalance(15000)" class="py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs">Rp 15.000</button>
+                    <button type="button" onclick="donateFromWalletBalance(50000)" class="py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs">Rp 50.000</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- ==================== JAVASCRIPT UTAMA PORTAL ==================== -->
     <script>
         const STORAGE_KEY = 'gamezone_id_state_v5_supabase';
@@ -1524,6 +1685,23 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
                 tagline: 'Portal & Wallet',
                 logoUrl: '',
                 faviconUrl: ''
+            },
+            hero: {
+                badge: '100% Gratis Dimainkan • Sinkron Real-Time',
+                title: 'Jelajahi Dunia Game HTML5 Gratis & Dukungan Kreator dalam Satu Portal!',
+                subtitle: 'Mainkan semua game gratis tanpa batas, simpan progres otomatis, dan dukung kreator lewat Donasi atau Top Up item eksklusif.',
+                ctaPrimary: 'Game Populer',
+                ctaSecondary: 'Isi Saldo Dompet',
+                gradient: 'from-indigo-600 via-purple-600 to-fuchsia-600'
+            },
+            donation: {
+                enabled: true,
+                buttonText: 'Dukung / Donasi',
+                title: 'Dukung Kreator GameZone ID',
+                description: 'Semua game di portal ini gratis dimainkan. Donasi Anda membantu biaya server cloud, database realtime, dan rilis game baru setiap minggu!',
+                qrisUrl: '',
+                saweriaUrl: 'https://saweria.co',
+                trakteerUrl: 'https://trakteer.id'
             },
             footer: {
                 enabled: true,
@@ -1802,6 +1980,8 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
                         ...DEFAULT_STATE,
                         ...parsed,
                         branding: { ...DEFAULT_STATE.branding, ...(parsed.branding || {}) },
+                        hero: { ...DEFAULT_STATE.hero, ...(parsed.hero || {}) },
+                        donation: { ...DEFAULT_STATE.donation, ...(parsed.donation || {}) },
                         footer: { ...DEFAULT_STATE.footer, ...(parsed.footer || {}) },
                         qris: {
                             ...DEFAULT_STATE.qris,
@@ -1835,6 +2015,8 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
                 return {
                     portalVersion: appState.portalVersion,
                     branding: appState.branding,
+                    hero: appState.hero,
+                    donation: appState.donation,
                     footer: appState.footer,
                     qris: appState.qris,
                     paymentGateway: appState.paymentGateway
@@ -1858,6 +2040,8 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
                 const oldVer = appState.portalVersion;
                 if (data.portalVersion) appState.portalVersion = data.portalVersion;
                 if (data.branding) appState.branding = { ...DEFAULT_STATE.branding, ...data.branding };
+                if (data.hero) appState.hero = { ...DEFAULT_STATE.hero, ...data.hero };
+                if (data.donation) appState.donation = { ...DEFAULT_STATE.donation, ...data.donation };
                 if (data.footer) appState.footer = { ...DEFAULT_STATE.footer, ...data.footer };
                 if (data.qris) {
                     appState.qris = {
@@ -1872,6 +2056,7 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
                 }
                 if (data.paymentGateway) appState.paymentGateway = { ...DEFAULT_STATE.paymentGateway, ...data.paymentGateway };
                 applyBranding();
+                applyHeroAndDonation();
                 applyFooter();
                 applyQrisAvailabilityUI();
                 if (notifyUser && oldVer && data.portalVersion && oldVer !== data.portalVersion) {
@@ -2124,6 +2309,7 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
             appState.currentUser = activeSession;
             enforceActiveSessionValidity();
             applyBranding();
+            applyHeroAndDonation();
             applyFooter();
             applyQrisAvailabilityUI();
             updateHeaderUI();
@@ -2374,8 +2560,222 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
             }
         }
 
+        // ==================== HERO BANNER, DONASI HIBRIDA & LIVE EDITOR ====================
+        function applyHeroAndDonation(overrideHero = null, overrideDonation = null) {
+            const h = overrideHero || appState.hero || DEFAULT_STATE.hero;
+            const d = overrideDonation || appState.donation || DEFAULT_STATE.donation;
+
+            const card = document.getElementById('hero-banner-card');
+            if (card) {
+                const grad = h.gradient || DEFAULT_STATE.hero.gradient;
+                card.className = `relative overflow-hidden rounded-3xl bg-gradient-to-r ${grad} p-6 sm:p-8 text-white shadow-xl shadow-indigo-500/20 transition-all`;
+            }
+            const badgeEl = document.getElementById('hero-badge-text');
+            const titleEl = document.getElementById('hero-title-text');
+            const subEl = document.getElementById('hero-subtitle-text');
+            const cta1El = document.getElementById('hero-cta-primary-text');
+            const cta2El = document.getElementById('hero-cta-secondary-text');
+            const donateHeroBtn = document.getElementById('hero-donation-btn');
+            const donateHeroText = document.getElementById('hero-donation-btn-text');
+            const donateFooterBtn = document.getElementById('footer-donation-btn');
+            const donatePlayerBtn = document.getElementById('player-donation-btn');
+
+            if (badgeEl) badgeEl.innerHTML = `<i class="fa-solid fa-bolt text-amber-300"></i> ${escapeHtml(h.badge || DEFAULT_STATE.hero.badge)}`;
+            if (titleEl) titleEl.textContent = h.title || DEFAULT_STATE.hero.title;
+            if (subEl) subEl.textContent = h.subtitle || DEFAULT_STATE.hero.subtitle;
+            if (cta1El) cta1El.textContent = h.ctaPrimary || 'Game Populer';
+            if (cta2El) cta2El.textContent = h.ctaSecondary || 'Isi Saldo Dompet';
+
+            const isDonEnabled = d.enabled !== false;
+            if (donateHeroBtn) donateHeroBtn.classList.toggle('hidden', !isDonEnabled);
+            if (donateFooterBtn) donateFooterBtn.classList.toggle('hidden', !isDonEnabled);
+            if (donatePlayerBtn) donatePlayerBtn.classList.toggle('hidden', !isDonEnabled);
+            if (donateHeroText) donateHeroText.textContent = d.buttonText || 'Dukung / Donasi';
+        }
+
+        function openDonationModal() {
+            const d = appState.donation || DEFAULT_STATE.donation;
+            document.getElementById('donation-modal-title').textContent = d.title || 'Dukung Kreator GameZone ID';
+            document.getElementById('donation-modal-desc').textContent = d.description || DEFAULT_STATE.donation.description;
+            const qrisImg = d.qrisUrl || (appState.qris && appState.qris.imageUrl) || 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=GameZoneID-Donasi';
+            document.getElementById('donation-modal-qris-img').src = qrisImg;
+
+            const linksBox = document.getElementById('donation-external-links');
+            const btns = [];
+            if (d.saweriaUrl) {
+                btns.push(`<a href="${escapeHtml(d.saweriaUrl)}" target="_blank" rel="noopener" class="py-2.5 px-3 rounded-2xl bg-amber-500/15 hover:bg-amber-500 hover:text-slate-950 text-amber-600 dark:text-amber-300 font-extrabold text-xs text-center transition-all"><i class="fa-solid fa-mug-hot mr-1"></i>Via Saweria</a>`);
+            }
+            if (d.trakteerUrl) {
+                btns.push(`<a href="${escapeHtml(d.trakteerUrl)}" target="_blank" rel="noopener" class="py-2.5 px-3 rounded-2xl bg-rose-500/15 hover:bg-rose-500 hover:text-white text-rose-500 font-extrabold text-xs text-center transition-all"><i class="fa-solid fa-gift mr-1"></i>Via Trakteer</a>`);
+            }
+            linksBox.innerHTML = btns.join('');
+            linksBox.classList.toggle('hidden', btns.length === 0);
+
+            const modal = document.getElementById('donation-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDonationModal() {
+            document.getElementById('donation-modal').classList.add('hidden');
+            document.getElementById('donation-modal').classList.remove('flex');
+        }
+
+        function donateFromWalletBalance(amount) {
+            const user = getActiveUser();
+            if (!user) {
+                closeDonationModal();
+                openAuthModal('login');
+                showToast('Masuk ke akun untuk mengirim dukungan dari saldo dompet.', 'info');
+                return;
+            }
+            if ((user.balance || 0) < amount) {
+                showToast('Saldo dompet tidak cukup. Anda juga bisa berdonasi lewat QRIS atau Saweria di atas!', 'error');
+                return;
+            }
+            user.balance -= amount;
+            user.points = (user.points || 0) + Math.round(amount / 100);
+            user.transactions = user.transactions || [];
+            user.transactions.unshift({
+                id: 'DON-' + Date.now(),
+                type: 'purchase',
+                label: 'Donasi Dukungan Kreator & Server',
+                amount: -amount,
+                status: 'Sukses',
+                date: new Date().toLocaleString('id-ID')
+            });
+            unlockUserAchievement({
+                id: 'ach_portal_supporter',
+                title: 'Supporter Resmi GameZone ID',
+                desc: 'Mendukung pengembangan portal & server GameZone ID!'
+            }, 'portal');
+            saveState(true, ['users']);
+            updateHeaderUI();
+            if (currentView === 'wallet') renderWalletView();
+            closeDonationModal();
+            showToast(`❤️ Terima kasih ${user.name}! Donasi ${formatRupiah(amount)} diterima & Lencana Supporter terbuka!`, 'success');
+        }
+
+        function populateLiveEditorFields() {
+            const h = appState.hero || DEFAULT_STATE.hero;
+            const d = appState.donation || DEFAULT_STATE.donation;
+            const b = appState.branding || DEFAULT_STATE.branding;
+            const f = appState.footer || DEFAULT_STATE.footer;
+
+            const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val ?? ''; };
+            setVal('live-hero-gradient', h.gradient || DEFAULT_STATE.hero.gradient);
+            setVal('live-hero-badge', h.badge || DEFAULT_STATE.hero.badge);
+            setVal('live-hero-title', h.title || DEFAULT_STATE.hero.title);
+            setVal('live-hero-subtitle', h.subtitle || DEFAULT_STATE.hero.subtitle);
+            setVal('live-hero-cta1', h.ctaPrimary || DEFAULT_STATE.hero.ctaPrimary);
+            setVal('live-hero-donate-label', d.buttonText || DEFAULT_STATE.donation.buttonText);
+            setVal('live-hero-cta2', h.ctaSecondary || DEFAULT_STATE.hero.ctaSecondary);
+
+            const donCheck = document.getElementById('live-donation-enabled');
+            if (donCheck) donCheck.checked = d.enabled !== false;
+            setVal('live-donation-title', d.title || DEFAULT_STATE.donation.title);
+            setVal('live-donation-qris', d.qrisUrl || '');
+            setVal('live-donation-saweria', d.saweriaUrl || '');
+            setVal('live-donation-trakteer', d.trakteerUrl || '');
+            setVal('live-donation-desc', d.description || DEFAULT_STATE.donation.description);
+
+            setVal('live-site-name', b.siteName || 'GameZone ID');
+            setVal('live-footer-copy', f.copyright || DEFAULT_STATE.footer.copyright);
+            previewLiveEditorChanges();
+        }
+
+        function previewLiveEditorChanges() {
+            const grad = document.getElementById('live-hero-gradient')?.value || DEFAULT_STATE.hero.gradient;
+            const badge = document.getElementById('live-hero-badge')?.value || DEFAULT_STATE.hero.badge;
+            const title = document.getElementById('live-hero-title')?.value || DEFAULT_STATE.hero.title;
+            const subtitle = document.getElementById('live-hero-subtitle')?.value || DEFAULT_STATE.hero.subtitle;
+            const cta1 = document.getElementById('live-hero-cta1')?.value || 'Game Populer';
+            const donateLabel = document.getElementById('live-hero-donate-label')?.value || 'Dukung / Donasi';
+            const cta2 = document.getElementById('live-hero-cta2')?.value || 'Isi Saldo Dompet';
+            const donEnabled = document.getElementById('live-donation-enabled')?.checked !== false;
+            const donDesc = document.getElementById('live-donation-desc')?.value || DEFAULT_STATE.donation.description;
+
+            const prevBox = document.getElementById('live-preview-hero-box');
+            if (prevBox) prevBox.className = `relative overflow-hidden rounded-2xl bg-gradient-to-r ${grad} p-5 text-white shadow-lg space-y-2.5`;
+            if (document.getElementById('live-preview-badge')) document.getElementById('live-preview-badge').textContent = badge;
+            if (document.getElementById('live-preview-title')) document.getElementById('live-preview-title').textContent = title;
+            if (document.getElementById('live-preview-subtitle')) document.getElementById('live-preview-subtitle').textContent = subtitle;
+            if (document.getElementById('live-preview-cta1')) document.getElementById('live-preview-cta1').textContent = cta1;
+            const prevDonate = document.getElementById('live-preview-donate');
+            if (prevDonate) {
+                prevDonate.textContent = '❤️ ' + donateLabel;
+                prevDonate.classList.toggle('hidden', !donEnabled);
+            }
+            if (document.getElementById('live-preview-cta2')) document.getElementById('live-preview-cta2').textContent = cta2;
+
+            const statusEl = document.getElementById('live-preview-donation-status');
+            if (statusEl) {
+                statusEl.textContent = donEnabled ? 'AKTIF DI BERANDA, PLAYER & FOOTER' : 'NONAKTIF SEMENTARA';
+                statusEl.className = donEnabled
+                    ? 'px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 text-[10px] font-black'
+                    : 'px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-500 text-[10px] font-black';
+            }
+            if (document.getElementById('live-preview-donation-desc')) document.getElementById('live-preview-donation-desc').textContent = donDesc;
+
+            // Terapkan langsung ke tampilan portal secara real-time saat mengetik
+            applyHeroAndDonation(
+                { gradient: grad, badge, title, subtitle, ctaPrimary: cta1, ctaSecondary: cta2 },
+                { enabled: donEnabled, buttonText: donateLabel }
+            );
+            const liveSiteName = document.getElementById('live-site-name')?.value.trim();
+            if (liveSiteName) {
+                const sbName = document.getElementById('sidebar-brand-name');
+                const ftName = document.getElementById('footer-brand-name');
+                if (sbName) sbName.textContent = liveSiteName;
+                if (ftName) ftName.textContent = liveSiteName;
+            }
+            const liveCopy = document.getElementById('live-footer-copy')?.value;
+            if (liveCopy && document.getElementById('footer-copyright-text')) {
+                document.getElementById('footer-copyright-text').textContent = liveCopy;
+            }
+        }
+
+        function saveLiveEditorChanges() {
+            appState.hero = {
+                gradient: document.getElementById('live-hero-gradient').value,
+                badge: document.getElementById('live-hero-badge').value.trim() || DEFAULT_STATE.hero.badge,
+                title: document.getElementById('live-hero-title').value.trim() || DEFAULT_STATE.hero.title,
+                subtitle: document.getElementById('live-hero-subtitle').value.trim() || DEFAULT_STATE.hero.subtitle,
+                ctaPrimary: document.getElementById('live-hero-cta1').value.trim() || 'Game Populer',
+                ctaSecondary: document.getElementById('live-hero-cta2').value.trim() || 'Isi Saldo Dompet'
+            };
+            appState.donation = {
+                enabled: document.getElementById('live-donation-enabled').checked,
+                buttonText: document.getElementById('live-hero-donate-label').value.trim() || 'Dukung / Donasi',
+                title: document.getElementById('live-donation-title').value.trim() || DEFAULT_STATE.donation.title,
+                description: document.getElementById('live-donation-desc').value.trim() || DEFAULT_STATE.donation.description,
+                qrisUrl: document.getElementById('live-donation-qris').value.trim(),
+                saweriaUrl: document.getElementById('live-donation-saweria').value.trim(),
+                trakteerUrl: document.getElementById('live-donation-trakteer').value.trim()
+            };
+            const newSiteName = document.getElementById('live-site-name').value.trim();
+            if (newSiteName) appState.branding.siteName = newSiteName;
+            const newCopy = document.getElementById('live-footer-copy').value.trim();
+            if (newCopy) appState.footer.copyright = newCopy;
+
+            bumpPortalVersion(false);
+            applyBranding();
+            applyHeroAndDonation();
+            applyFooter();
+            saveState(true, ['config']);
+            showToast(`✨ Perubahan Live Editor dipublikasikan real-time (${appState.portalVersion})!`, 'success');
+        }
+
+        function resetLiveEditorForm() {
+            applyBranding();
+            applyHeroAndDonation();
+            applyFooter();
+            populateLiveEditorFields();
+            showToast('Pratinjau dikembalikan ke data tersimpan.', 'info');
+        }
+
         function getEnabledQrisMethods() {
-            const q = appState.qris || DEFAULT_STATE.qris;
+            const q = (appState && appState.qris) || DEFAULT_STATE.qris;
             if (q.enabled === false) return [];
             const methods = [];
             if (q.bankEnabled !== false) methods.push('qris');
@@ -4052,7 +4452,7 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
 
         // ==================== PANEL ADMIN ====================
         function switchAdminTab(tab) {
-            ['games', 'users', 'topup', 'coupons', 'gateway', 'sdk', 'branding', 'footer', 'cloud'].forEach(t => {
+            ['liveeditor', 'games', 'users', 'topup', 'coupons', 'gateway', 'sdk', 'branding', 'footer', 'cloud'].forEach(t => {
                 const panel = document.getElementById('admin-panel-' + t);
                 const btn = document.getElementById('admin-tab-btn-' + t);
                 if (panel) panel.classList.toggle('hidden', t !== tab);
@@ -4063,6 +4463,7 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
                 }
             });
             if (tab === 'users') renderAdminUsersList();
+            if (tab === 'liveeditor') populateLiveEditorFields();
         }
 
         function toggleAdminSourceField(type) {
@@ -4969,6 +5370,7 @@ window.addEventListener('message',e=>{const m=e.data||{};if(m.type==='GZ_PURCHAS
 
         function renderAdminPanel() {
             if (!isAdminUser()) return;
+            populateLiveEditorFields();
 
             const gamesList = document.getElementById('admin-games-list');
             gamesList.innerHTML = (appState.games || []).map(g => {
@@ -5122,6 +5524,7 @@ ALTER PUBLICATION supabase_realtime ADD TABLE public.gz_store;`;
         loadState();
         applyTheme();
         applyBranding();
+        applyHeroAndDonation();
         applyFooter();
         applyQrisAvailabilityUI();
         updateHeaderUI();
